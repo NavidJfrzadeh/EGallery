@@ -1,1 +1,15 @@
-<Solution />
+<Solution>
+  <Folder Name="/1.Domain/">
+    <Project Path="App.Domain/App.Domain.csproj" />
+  </Folder>
+  <Folder Name="/2.Application/">
+    <Project Path="App.Services/App.Services.csproj" />
+  </Folder>
+  <Folder Name="/3.Infrastructure/">
+    <Project Path="App.Infra.DataBase/App.Infra.DataBase.csproj" />
+    <Project Path="App.Infra.EfCore/App.Infra.EfCore.csproj" />
+  </Folder>
+  <Folder Name="/4.Presentation/">
+    <Project Path="WebGallery/WebGallery.csproj" />
+  </Folder>
+</Solution>
