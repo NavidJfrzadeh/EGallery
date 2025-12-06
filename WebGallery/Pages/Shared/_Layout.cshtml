@@ -1,51 +1,142 @@
-﻿<!DOCTYPE html>
-<html lang="en">
+﻿<!DOCTYPE HTML>
+<html lang="fa" dir="rtl">
 <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>@ViewData["Title"] - WebGallery</title>
     <script type="importmap"></script>
     <link rel="stylesheet" href="~/lib/bootstrap/dist/css/bootstrap.min.css" />
-    <link rel="stylesheet" href="~/css/site.css" asp-append-version="true" />
     <link rel="stylesheet" href="~/WebGallery.styles.css" asp-append-version="true" />
+    <!--=============== css  ===============-->
+    <link type="text/css" rel="stylesheet" href="~/Assets/css/reset.css">
+    <link type="text/css" rel="stylesheet" href="~/Assets/css/plugins.css">
+    <link type="text/css" rel="stylesheet" href="~/Assets/css/style.css">
+    <link type="text/css" rel="stylesheet" href="~/Assets/css/yourstyle.css"><!--=============== favicons ===============-->
+    <link rel="shortcut icon" href="~/Assets/images/favicon.ico">
 </head>
 <body>
-    <header>
-        <nav class="navbar navbar-expand-sm navbar-toggleable-sm navbar-light bg-white border-bottom box-shadow mb-3">
-            <div class="container">
-                <a class="navbar-brand" asp-page="/Home/Index">WebGallery</a>
-                <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target=".navbar-collapse" aria-controls="navbarSupportedContent"
-                        aria-expanded="false" aria-label="Toggle navigation">
-                    <span class="navbar-toggler-icon"></span>
-                </button>
-                <div class="navbar-collapse collapse d-sm-inline-flex justify-content-between">
-                    <ul class="navbar-nav flex-grow-1">
-                        <li class="nav-item">
-                            <a class="nav-link text-dark"asp-page="/Home/Index">Home</a>
-                        </li>
-                        <li class="nav-item">
-                            <a class="nav-link text-dark" asp-page="/Home/Privacy">Privacy</a>
-                        </li>
-                    </ul>
+    <!--Loader  -->
+    <div class="loader"><i class="fa fa-refresh fa-spin"></i></div>
+    <!--LOader end  -->
+    <!--================= main start ================-->
+    <div id="main">
+        <!--=============== header ===============-->
+        <header>
+            <!-- Header inner  -->
+            <div class="header-inner">
+                <!-- Logo  -->
+                <div class="logo-holder">
+                    <a asp-page="/Home/Index"><img src="~/Assets/images/logo.png" alt=""></a>
                 </div>
+                <!--Logo end  -->
+                <!--Navigation  -->
+                <div class="nav-button-holder">
+                    <div class="nav-button vis-m"><span></span><span></span><span></span></div>
+                </div>
+                <div class="show-share isShare">اشتراک گذاری</div>
+                <div class="nav-holder">
+                    <nav>
+                        <ul>
+                            <li><a href="index.html">خانه</a></li>
+                            <li><a asp-page="/Home/ArtMenu" class="act-link">نمونه‌کارها</a></li>
+                            <li>
+                                <a href="about.html">درباره ما </a>
+                            </li>
+                            <li><a href="contact.html">تماس</a></li>
+                            <li><a href="blog.html">بلاگ</a></li>
+                            <li>
+                                <a>صفحات</a>
+                                <ul>
+                                    <li>
+                                        <a>خانه</a>
+                                        <ul>
+                                            <li><a href="index.html">اسلایدر</a></li>
+                                            <li><a href="index2.html">اسلایدشو</a></li>
+                                            <li><a href="index3.html">چند اسلایدر</a></li>
+                                            <li><a href="index4.html">ویدئو</a></li>
+                                            <li><a href="index5.html">افقی</a></li>
+                                            <li><a href="index6.html">تصویر</a></li>
+                                        </ul>
+                                    </li>
+                                    <li><a href="aboutme.html">درباره من</a></li>
+                                    <li><a href="blog-single.html">مطلب بلاگ</a></li>
+                                    <li><a href="contact2.html">تماس 2</a></li>
+                                    <li>
+                                        <a>نمونه‌کارها</a>
+                                        <ul>
+                                            <li><a href="portfolio.html">افقی</a></li>
+                                            <li><a href="portfolio2.html">کاشی</a></li>
+                                            <li><a href="portfolio3.html">توری 3</a></li>
+                                            <li><a href="portfolio4.html">توری 4</a></li>
+                                        </ul>
+                                    </li>
+                                    <li>
+                                        <a>جزئیات نمونه‌کار</a>
+                                        <ul>
+                                            <li><a href="portfolio-single.html">طرح 1</a></li>
+                                            <li><a href="portfolio-single2.html">طرح 2</a></li>
+                                            <li><a href="portfolio-single3.html">طرح 3</a></li>
+                                            <li><a href="portfolio-single4.html">طرح 4</a></li>
+                                            <li><a href="portfolio-single5.html">طرح 5</a></li>
+                                            <li><a href="portfolio-single6.html">طرح 6</a></li>
+                                            <li><a href="portfolio-single7.html">طرح 7</a></li>
+                                            <li><a href="portfolio-single8.html">طرح 8</a></li>
+                                            <li><a href="portfolio-single9.html">طرح 9</a></li>
+                                        </ul>
+                                    </li>
+                                    <li><a href="404.html">404</a></li>
+                                </ul>
+                            </li>
+                        </ul>
+                    </nav>
+                </div>
+                <!--navigation end -->
             </div>
-        </nav>
-    </header>
-    <div class="container">
-        <main role="main" class="pb-3">
-            @RenderBody()
-        </main>
+            <!--Header inner end  -->
+        </header>
+        <!--header end -->
+        <!--=============== wrapper ===============-->
+        <div id="wrapper">
+            <div class="content-holder elem scale-bg2 transition3">
+                @RenderBody()
+                <!-- Share container  -->
+                <div class="share-container  isShare" data-share="['facebook','pinterest','googleplus','twitter','linkedin']"></div>
+            </div>
+            <!-- content holder end -->
+        </div>
+        <!-- wrapper end -->
+        <div class="left-decor"></div>
+        <div class="right-decor"></div>
+        <footer>
+            <div class="policy-box">
+                <span>تهران، فلکه دانشگاه، برج بلور، طبقه 345</span>
+                <ul>
+                    <li><a href="#">yourmail@domain.com</a></li>
+                    <li><span class="ltr-text">(+98) 123 456 789</span></li>
+                </ul>
+            </div>
+            <!-- footer social -->
+            <div class="footer-social">
+                <ul>
+                    <li><a href="#" target="_blank"><i class="fa fa-facebook"></i></a></li>
+                    <li><a href="#" target="_blank"><i class="fa fa-twitter"></i></a></li>
+                    <li><a href="#" target="_blank"><i class="fa fa-instagram"></i></a></li>
+                    <li><a href="#" target="_blank"><i class="fa fa-pinterest"></i></a></li>
+                    <li><a href="#" target="_blank"><i class="fa fa-tumblr"></i></a></li>
+                </ul>
+            </div>
+            <!-- footer social end -->
+            <div class="to-top"><i class="fa fa-angle-up"></i></div>
+        </footer>
     </div>
 
-    <footer class="border-top footer text-muted">
-        <div class="container">
-            &copy; 2025 - WebGallery - <a asp-page="/Home/Privacy">Privacy</a>
-        </div>
-    </footer>
 
     <script src="~/lib/jquery/dist/jquery.min.js"></script>
     <script src="~/lib/bootstrap/dist/js/bootstrap.bundle.min.js"></script>
-    <script src="~/js/site.js" asp-append-version="true"></script>
+
+    <script type="text/javascript" src="~/Assets/js/jquery.min.js"></script>
+    <script type="text/javascript" src="~/Assets/js/plugins.js"></script>
+    <script type="text/javascript" src="~/Assets/js/scripts.js"></script>
 
     @await RenderSectionAsync("Scripts", required: false)
 </body>
