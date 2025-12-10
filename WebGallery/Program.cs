@@ -1,3 +1,5 @@
+using App.Domain;
+
 var builder = WebApplication.CreateBuilder(args);
 
 // Add services to the container.
@@ -5,6 +7,14 @@ builder.Services.AddRazorPages(options =>
 {
     options.Conventions.AddPageRoute("/Home/Index", "{*catchall}");
 });
+
+//Register AppSettings to SiteSettings
+var configurations = new ConfigurationBuilder()
+    .AddJsonFile("appsettings.Development.json")
+    .Build();
+
+var siteSettings = configurations.GetSection(nameof(SiteSettings)).Get<SiteSettings>();
+builder.Services.AddSingleton(siteSettings);
 
 var app = builder.Build();
 

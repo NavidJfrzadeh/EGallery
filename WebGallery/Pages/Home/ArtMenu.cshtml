@@ -33,198 +33,23 @@
             <!-- filters end -->
         </div>
         <div class="gallery-items    grid-big-pad three-coulms   vis-port-info">
-            <!-- 1 -->
-            <div class="gallery-item travel">
-                <div class="grid-item-holder">
-                    <div class="box-item">
-                        <a href="portfolio-single.html">
-                            <span class="overlay"></span>
-                            <img src="~/Assets/images/bg/1.jpg" alt="">
-                        </a>
-                    </div>
-                    <div class="grid-item ">
-                        <h3><a href="portfolio-single.html" class="ajax portfolio-link">لورم ایپسوم متن ساختگی</a></h3>
-                        <span>گردشگری / طبیعت</span>
-                    </div>
-                </div>
-            </div>
-            <!-- 1 end -->
-            <!-- 2 -->
-            <div class="gallery-item   comercial ">
-                <div class="grid-item-holder">
-                    <div class="box-item">
-                        <a href="portfolio-single.html">
-                            <span class="overlay"></span>
-                            <img src="~/Assets/images/bg/1.jpg" alt="">
-                        </a>
-                    </div>
-                    <div class="grid-item ">
-                        <h3><a href="portfolio-single.html">لورم ایپسوم متن ساختگی</a></h3>
-                        <span>گردشگری / طبیعت</span>
+            @foreach (var item in Model.artListModel ?? new())
+            {
+                <div class="gallery-item travel">
+                    <div class="grid-item-holder">
+                        <div class="box-item">
+                            <a asp-page="/Art/ArtDetails" asp-route-id="@item.Id">
+                                <span class="overlay"></span>
+                                <img src=@item.ImgAddr alt="نمونه کار">
+                            </a>
+                        </div>
+                        <div class="grid-item ">
+                            <h3><a asp-page="/Art/ArtDetails" asp-route-id="@item.Id" class="ajax portfolio-link">@item.Title</a></h3>
+                            <span>@item.ProjectName</span>
+                        </div>
                     </div>
                 </div>
-            </div>
-            <!-- 2 end -->
-            <!-- 3 -->
-            <div class="gallery-item   comercial ">
-                <div class="grid-item-holder">
-                    <div class="box-item">
-                        <a href="portfolio-single.html">
-                            <span class="overlay"></span>
-                            <img src="~/Assets/images/bg/18.jpg" alt="">
-                        </a>
-                    </div>
-                    <div class="grid-item">
-                        <h3><a href="portfolio-single.html">لورم ایپسوم متن</a></h3>
-                        <span>گردشگری / طبیعت</span>
-                    </div>
-                </div>
-            </div>
-            <!-- 3 end -->
-            <!-- 4 -->
-            <div class="gallery-item   comercial ">
-                <div class="grid-item-holder">
-                    <div class="box-item">
-                        <a href="portfolio-single.html">
-                            <span class="overlay"></span>
-                            <img src="~/Assets/images/bg/4.jpg" alt="">
-                        </a>
-                    </div>
-                    <div class="grid-item">
-                        <h3><a href="portfolio-single.html">لورم ایپسوم متن ساختگی</a></h3>
-                        <span>گردشگری / طبیعت</span>
-                    </div>
-                </div>
-            </div>
-            <!-- 4 end -->
-            <!-- 5 -->
-            <div class="gallery-item  nature  travel">
-                <div class="grid-item-holder">
-                    <div class="box-item">
-                        <a href="portfolio-single.html">
-                            <span class="overlay"></span>
-                            <img src="~/Assets/images/bg/16.jpg" alt="">
-                        </a>
-                    </div>
-                    <div class="grid-item ">
-                        <h3><a href="portfolio-single.html">لورم ایپسوم متن ساختگی</a></h3>
-                        <span>گردشگری / طبیعت</span>
-                    </div>
-                </div>
-            </div>
-            <!-- 5 end -->
-            <!-- 6 -->
-            <div class="gallery-item  comercial travel ">
-                <div class="grid-item-holder">
-                    <div class="box-item">
-                        <a href="portfolio-single.html">
-                            <span class="overlay"></span>
-                            <img src="~/Assets/images/bg/54.jpg" alt="">
-                        </a>
-                    </div>
-                    <div class="grid-item ">
-                        <h3><a href="portfolio-single.html">لورم ایپسوم متن ساختگی</a></h3>
-                        <span>گردشگری / طبیعت</span>
-                    </div>
-                </div>
-            </div>
-            <!-- 6 end -->
-            <!-- 7 -->
-            <div class="gallery-item   comercial">
-                <div class="grid-item-holder">
-                    <div class="box-item">
-                        <a href="portfolio-single.html">
-                            <span class="overlay"></span>
-                            <img src="~/Assets/images/bg/6.jpg" alt="">
-                        </a>
-                    </div>
-                    <div class="grid-item ">
-                        <h3><a href="portfolio-single.html">لورم ایپسوم متن</a></h3>
-                        <span>گردشگری / طبیعت</span>
-                    </div>
-                </div>
-            </div>
-            <!-- 7 end -->
-            <!-- 8 -->
-            <div class="gallery-item   travel">
-                <div class="grid-item-holder">
-                    <div class="box-item">
-                        <a href="portfolio-single.html">
-                            <span class="overlay"></span>
-                            <img src="~/Assets/images/bg/7.jpg" alt="">
-                        </a>
-                    </div>
-                    <div class="grid-item ">
-                        <h3><a href="portfolio-single.html">لورم ایپسوم متن</a></h3>
-                        <span>گردشگری / طبیعت</span>
-                    </div>
-                </div>
-            </div>
-            <!-- 8 end -->
-            <!-- 9 -->
-            <div class="gallery-item   comercial travel">
-                <div class="grid-item-holder">
-                    <div class="box-item">
-                        <a href="portfolio-single.html">
-                            <span class="overlay"></span>
-                            <img src="~/Assets/images/bg/8.jpg" alt="">
-                        </a>
-                    </div>
-                    <div class="grid-item ">
-                        <h3><a href="portfolio-single.html">لورم ایپسوم</a></h3>
-                        <span>گردشگری / طبیعت</span>
-                    </div>
-                </div>
-            </div>
-            <!-- 9 end -->
-            <!-- 10 -->
-            <div class="gallery-item   travel nature">
-                <div class="grid-item-holder">
-                    <div class="box-item">
-                        <a href="portfolio-single.html">
-                            <span class="overlay"></span>
-                            <img src="~/Assets/images/bg/21.jpg" alt="">
-                        </a>
-                    </div>
-                    <div class="grid-item ">
-                        <h3><a href="portfolio-single.html">لورم ایپسوم</a></h3>
-                        <span>گردشگری / طبیعت</span>
-                    </div>
-                </div>
-            </div>
-            <!-- 10 end -->
-            <!-- 11 -->
-            <div class="gallery-item   nature comercial">
-                <div class="grid-item-holder">
-                    <div class="box-item">
-                        <a href="portfolio-single.html">
-                            <span class="overlay"></span>
-                            <img src="~/Assets/images/bg/10.jpg" alt="">
-                        </a>
-                    </div>
-                    <div class="grid-item ">
-                        <h3><a href="portfolio-single.html">لورم ایپسوم</a></h3>
-                        <span>گردشگری / طبیعت</span>
-                    </div>
-                </div>
-            </div>
-            <!-- 11 end -->
-            <!-- 12 -->
-            <div class="gallery-item   travel nature">
-                <div class="grid-item-holder">
-                    <div class="box-item">
-                        <a href="portfolio-single.html">
-                            <span class="overlay"></span>
-                            <img src="~/Assets/images/bg/15.jpg" alt="">
-                        </a>
-                    </div>
-                    <div class="grid-item ">
-                        <h3><a href="portfolio-single.html">لورم ایپسوم متن</a></h3>
-                        <span>گردشگری / طبیعت</span>
-                    </div>
-                </div>
-            </div>
-
+            }
         </div>
     </section>
 </div>
