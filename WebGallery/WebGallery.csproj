@@ -8,6 +8,8 @@
 
   <ItemGroup>
     <ProjectReference Include="..\App.Domain\App.Domain.csproj" />
+    <ProjectReference Include="..\App.Infra.EfCore\App.Infra.EfCore.csproj" />
+    <ProjectReference Include="..\App.Services\App.Services.csproj" />
   </ItemGroup>
 
 </Project>

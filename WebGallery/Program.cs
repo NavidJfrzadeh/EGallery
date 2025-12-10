@@ -1,4 +1,5 @@
 using App.Domain;
+using App.Infra.DataBase;
 
 var builder = WebApplication.CreateBuilder(args);
 
@@ -12,9 +13,10 @@ builder.Services.AddRazorPages(options =>
 var configurations = new ConfigurationBuilder()
     .AddJsonFile("appsettings.Development.json")
     .Build();
-
 var siteSettings = configurations.GetSection(nameof(SiteSettings)).Get<SiteSettings>();
 builder.Services.AddSingleton(siteSettings);
+
+builder.Services.AddInfrastructure(siteSettings);
 
 var app = builder.Build();
 

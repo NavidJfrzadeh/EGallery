@@ -1,10 +1,15 @@
-﻿namespace App.Domain.Entities;
+﻿using System.ComponentModel.DataAnnotations;
+
+namespace App.Domain.Entities;
 
 public class Art
 {
     public int Id { get; set; }
-    public string Title { get; set; }
+    [MaxLength(300)]
+    public string ProjectName { get; set; }
+    [MaxLength(4000)]
     public string Description { get; set; }
-    public List<Image> Images { get; set; }
-    public int MyProperty { get; set; }
+    [MaxLength(4000)]
+    public required string MainImg { get; set; }
+    public List<string>? ImagesAddr { get; set; } = new();
 }

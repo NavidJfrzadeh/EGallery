@@ -5,6 +5,12 @@ public class SiteSettings
     public int PageSize { get; set; }
     public bool DetailedErrors { get; set; }
     public Logging Logging { get; set; }
+    public SqlConfigurations SqlConfigurations { get; set; }
+}
+
+public class SqlConfigurations
+{
+    public string ConnectionString { get; set; }
 }
 
 public class Logging

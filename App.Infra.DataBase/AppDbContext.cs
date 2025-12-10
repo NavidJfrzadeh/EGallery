@@ -1,0 +1,19 @@
+﻿using App.Domain.Entities;
+using App.Domain.Entities.AdminAgg;
+using Microsoft.EntityFrameworkCore;
+
+namespace App.Infra.DataBase;
+
+public class AppDbContext : DbContext
+{
+    public AppDbContext(DbContextOptions<AppDbContext> options) : base(options) { }
+
+    protected override void OnModelCreating(ModelBuilder modelBuilder)
+    {
+        modelBuilder.ApplyConfigurationsFromAssembly(typeof(AppDbContext).Assembly);
+        base.OnModelCreating(modelBuilder);
+    }
+
+    public DbSet<Art> Arts { get; set; }
+    public DbSet<Admin> Admins { get; set; }
+}
