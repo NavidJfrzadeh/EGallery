@@ -1,14 +1,30 @@
-﻿using App.Domain.Entities.ArtAgg.Dtos;
+﻿using App.Domain.Entities._0.Common;
+using App.Domain.Entities.ArtAgg.Dtos;
 using App.Services.Contracts.ArtInterfaces;
 
 namespace App.Services.Services;
 
 public class ArtService(IArtRepository _artRepo) : IArtService
 {
-    public async Task<ArtDto> GetById(int id, CancellationToken cancellationToken)
+    public async Task<Result<ArtDto>> GetById(int id = 0, CancellationToken cancellationToken = default)
     {
         if (id <= 0)
-            throw new InvalidDataException("شناسه یا آیدی را درست وارد کنید");
-        return await _artRepo.GetById(id, cancellationToken);
+            return Result<ArtDto>.Failure("شناسه یا آیدی را درست وارد کنید", new ArtDto());
+
+        var art = await _artRepo.GetById(id, cancellationToken);
+
+        if (art.Id == 0)
+            return Result<ArtDto>.Failure("موردی یافت نشد", new ArtDto());
+
+        return Result<ArtDto>.Success(string.Empty, art);
+    }
+
+    public async Task<Result<PageResult<ArtListDto>>> GetByPage(int pageNumber = 1, CancellationToken cancellationToken = default)
+    {
+        if (pageNumber <= 0)
+            pageNumber = 1;
+        var pageResult = await _artRepo.GetByPage(pageNumber, cancellationToken);
+
+        return Result<PageResult<ArtListDto>>.Success(string.Empty, pageResult);
     }
 }

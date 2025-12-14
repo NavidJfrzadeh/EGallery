@@ -1,22 +1,23 @@
+using App.Domain.Entities.ArtAgg.Dtos;
+using App.Services.Contracts.ArtInterfaces;
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.AspNetCore.Mvc.RazorPages;
+using App.Domain.Entities._0.Common;
 
 namespace WebGallery.Pages.Home;
 
-public class ArtMenuModel : PageModel
+public class ArtMenuModel(IArtService _artService) : PageModel
 {
     [BindProperty]
-    public List<ArtListModel>? artListModel { get; set; }
-    public void OnGet()
-    {
+    public PageResult<ArtListDto>? pageResult { get; set; }
 
-    }
-
-    public class ArtListModel
+    public async Task OnGet(int pageNumber = 0, CancellationToken cancellationToken = default)
     {
-        public int Id { get; set; }
-        public string ImgAddr { get; set; }
-        public string Title { get; set; }
-        public string? ProjectName { get; set; }
+        var result = await _artService.GetByPage(pageNumber = 0, cancellationToken);
+
+        if (result.IsSuccess)
+        {
+            pageResult = result.Data;
+        }
     }
 }

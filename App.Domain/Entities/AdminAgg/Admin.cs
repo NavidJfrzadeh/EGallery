@@ -13,5 +13,5 @@ public class Admin
     public required string Mobile { get; set; }
     [MaxLength(300)]
     [DataType(DataType.EmailAddress)]
-    public string Email { get; set; }
+    public required string Email { get; set; }
 }

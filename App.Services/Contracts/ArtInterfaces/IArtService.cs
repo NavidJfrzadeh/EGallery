@@ -1,8 +1,10 @@
-﻿using App.Domain.Entities.ArtAgg.Dtos;
+﻿using App.Domain.Entities._0.Common;
+using App.Domain.Entities.ArtAgg.Dtos;
 
 namespace App.Services.Contracts.ArtInterfaces;
 
 public interface IArtService
 {
-    Task<ArtDto> GetById(int id, CancellationToken cancellationToken);
+    Task<Result<ArtDto>> GetById(int id = 0, CancellationToken cancellationToken = default);
+    Task<Result<PageResult<ArtListDto>>> GetByPage(int pageNumber = 1, CancellationToken cancellationToken = default);
 }

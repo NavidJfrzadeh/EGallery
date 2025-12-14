@@ -6,5 +6,5 @@ public class ArtDto
     public string ProjectName { get; set; }
     public string Description { get; set; }
     public string MainImage { get; set; }
-    public List<string>? ImagesAddr { get; set; } = new();
+    public List<string>? Images { get; set; } = new();
 }

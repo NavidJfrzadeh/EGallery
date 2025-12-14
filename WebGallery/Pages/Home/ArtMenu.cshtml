@@ -33,19 +33,19 @@
             <!-- filters end -->
         </div>
         <div class="gallery-items    grid-big-pad three-coulms   vis-port-info">
-            @foreach (var item in Model.artListModel ?? new())
+            @foreach (var item in Model.pageResult.Items ?? new())
             {
                 <div class="gallery-item travel">
                     <div class="grid-item-holder">
                         <div class="box-item">
                             <a asp-page="/Art/ArtDetails" asp-route-id="@item.Id">
                                 <span class="overlay"></span>
-                                <img src=@item.ImgAddr alt="نمونه کار">
+                                <img src=@item.MainImage alt="نمونه کار">
                             </a>
                         </div>
                         <div class="grid-item ">
-                            <h3><a asp-page="/Art/ArtDetails" asp-route-id="@item.Id" class="ajax portfolio-link">@item.Title</a></h3>
-                            <span>@item.ProjectName</span>
+                            @* <h3><a asp-page="/Art/ArtDetails" asp-route-id="@item.Id" class="ajax portfolio-link">@item.Title</a></h3> *@
+                            <span><a asp-page="/Art/ArtDetails" asp-route-id="@item.Id" class="ajax portfolio-link">@item.ProjectName</a></span>
                         </div>
                     </div>
                 </div>
