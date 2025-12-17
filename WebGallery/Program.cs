@@ -1,5 +1,7 @@
 using App.Domain;
 using App.Infra.DataBase;
+using App.Services;
+using App.Infra.EfCore;
 
 var builder = WebApplication.CreateBuilder(args);
 
@@ -16,7 +18,13 @@ var configurations = new ConfigurationBuilder()
 var siteSettings = configurations.GetSection(nameof(SiteSettings)).Get<SiteSettings>();
 builder.Services.AddSingleton(siteSettings);
 
+#region RegisterServices
+builder.Services.AddRazorPages()
+    .AddRazorRuntimeCompilation();
 builder.Services.AddInfrastructure(siteSettings);
+builder.Services.AddAppServices();
+builder.Services.AddRepository();
+#endregion
 
 var app = builder.Build();
 

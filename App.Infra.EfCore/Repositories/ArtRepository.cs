@@ -1,11 +1,12 @@
 ﻿using App.Domain;
+using App.Domain.Entities;
 using App.Domain.Entities._0.Common;
 using App.Domain.Entities.ArtAgg.Dtos;
 using App.Infra.DataBase;
 using App.Services.Contracts.ArtInterfaces;
 using Microsoft.EntityFrameworkCore;
 
-namespace App.Infra.EfCore;
+namespace App.Infra.EfCore.Repositories;
 
 public class ArtRepository(AppDbContext _context, SiteSettings _siteSettings) : IArtRepository
 {
@@ -45,5 +46,15 @@ public class ArtRepository(AppDbContext _context, SiteSettings _siteSettings) : 
             PageNumber = pageNumber,
             TotalPages = (int)Math.Ceiling(totalArts / (double)_siteSettings.PageSize)
         };
+    }
+
+    public async Task<List<ArtImage>> GetRecentImage(CancellationToken cancellationToken)
+    {
+        var images = await _context.Arts.AsNoTracking()
+            .OrderByDescending(a => a.Id)
+            .Take(3)
+            .Select(a => a.Images.Where(ai => ai.IsMain).First())
+            .ToListAsync(cancellationToken);
+        return images;
     }
 }

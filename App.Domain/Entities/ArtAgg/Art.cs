@@ -14,7 +14,7 @@ public class Art
     public required string ProjectName { get; set; }
     [MaxLength(4000)]
     public required string Description { get; set; }
-    public List<ArtImage> Images { get; private set; } //ValueObject
+    public List<ArtImage> Images { get; private set; }
     public DateOnly CreatedAt { get; set; }
     public DateOnly FinishedAt { get; set; }
 }

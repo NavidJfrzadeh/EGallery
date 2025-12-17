@@ -11,7 +11,9 @@ public class ArtConfigs : IEntityTypeConfiguration<Art>
         builder.HasKey(a => a.Id);
 
         builder.HasData(
-            new Art() { Id = 1, ProjectName = "درخت مشهد", Description = "لورم ایپسوم متن ساختگی با تولید سادگی نامفهوم از صنعت چاپ و با استفاده از طراحان گرافیک است.", CreatedAt = new DateOnly(2025, 12, 14), FinishedAt = new DateOnly(2025, 12, 14) }
+            new Art { Id = 1, ProjectName = "درخت مشهد", Description = "لورم ایپسوم متن ساختگی با تولید سادگی نامفهوم از صنعت چاپ و با استفاده از طراحان گرافیک است.", CreatedAt = new DateOnly(2025, 12, 17), FinishedAt = new DateOnly(2025, 12, 17) },
+            new Art { Id = 2, ProjectName = "شیر سفید", Description = "لورم ایپسوم متن ساختگی با تولید سادگی نامفهوم از صنعت چاپ و با استفاده از طراحان گرافیک است.", CreatedAt = new DateOnly(2025, 12, 17), FinishedAt = new DateOnly(2025, 12, 17) },
+            new Art { Id = 3, ProjectName = "فیل", Description = "لورم ایپسوم متن ساختگی با تولید سادگی نامفهوم از صنعت چاپ و با استفاده از طراحان گرافیک است.", CreatedAt = new DateOnly(2025, 12, 17), FinishedAt = new DateOnly(2025, 12, 17) }
             );
 
         builder.OwnsMany(a => a.Images, img =>
@@ -24,15 +26,22 @@ public class ArtConfigs : IEntityTypeConfiguration<Art>
             img.HasKey("Id");
 
             // Enforce ONE main image per Art
-            img.HasIndex("ArtId", nameof(ArtImage.IsMain))
+            img.HasIndex("ArtId", "IsMain")
                .IsUnique()
                .HasFilter("[IsMain] = 1");
 
             img.HasData(
-                new ArtImage(false, "/img/art/1/main.jpg")
+                new { Id = 1, ArtId = 1, ImagePath = "\\Arts\\Tree3.jpg", IsMain = true },
+                new { Id = 2, ArtId = 1, ImagePath = "\\Arts\\Tree4.jpg", IsMain = false },
+                new { Id = 3, ArtId = 1, ImagePath = "\\Arts\\Tree.jpg", IsMain = false },
+                new { Id = 4, ArtId = 1, ImagePath = "\\Arts\\Tree2.jpg", IsMain = false },
+
+                new { Id = 5, ArtId = 2, ImagePath = "\\Arts\\Shir.JPG", IsMain = true },
+                new { Id = 6, ArtId = 2, ImagePath = "\\Arts\\Shir2.JPG", IsMain = false },
+
+                new { Id = 7, ArtId = 3, ImagePath = "\\Arts\\Fiel.jpg", IsMain = true },
+                new { Id = 8, ArtId = 3, ImagePath = "\\Arts\\Fiel2.jpg", IsMain = false }
             );
         });
-
-
     }
 }

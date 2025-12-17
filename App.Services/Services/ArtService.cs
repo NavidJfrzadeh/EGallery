@@ -1,4 +1,5 @@
-﻿using App.Domain.Entities._0.Common;
+﻿using App.Domain.Entities;
+using App.Domain.Entities._0.Common;
 using App.Domain.Entities.ArtAgg.Dtos;
 using App.Services.Contracts.ArtInterfaces;
 
@@ -26,5 +27,10 @@ public class ArtService(IArtRepository _artRepo) : IArtService
         var pageResult = await _artRepo.GetByPage(pageNumber, cancellationToken);
 
         return Result<PageResult<ArtListDto>>.Success(string.Empty, pageResult);
+    }
+
+    public async Task<List<ArtImage>> GetRecentImage(CancellationToken cancellationToken)
+    {
+        return await _artRepo.GetRecentImage(cancellationToken);
     }
 }

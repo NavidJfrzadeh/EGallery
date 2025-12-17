@@ -14,18 +14,12 @@
         <!--slideshow-holder -->
         <div class="slideshow-holder">
             <div class="slideshow-item owl-carousel">
-                <!-- 1 -->
-                <div class="item">
-                    <div class="bg" style="background-image:url(Assets/images/bg/22.jpg)"></div>
-                </div>
-                <!-- 2 -->
-                <div class="item">
-                    <div class="bg" style="background-image:url(Assets/images/bg/4.jpg)"></div>
-                </div>
-                <!-- 3 -->
-                <div class="item">
-                    <div class="bg" style="background-image:url(Assets/images/bg/46.jpg)"></div>
-                </div>
+                @foreach (var item in Model.artImages)
+                {
+                    <div class="item">
+                        <div class="bg" style="background-image:url(@item.ImagePath.Replace("\\", "/").TrimStart('/')"></div>
+                    </div>
+                }
             </div>
             <div class="overlay"></div>
         </div>
@@ -35,8 +29,7 @@
             <div class="slide-title">
                 <span class="subtitle">لورم ایپسوم متن ساختگی با تولید سادگی نامفهوم</span>
                 <div class="separator-image"><img src="~/Assets/images/separator.png" alt=""></div>
-                <h3 class="transition">  <a href="portfolio.html">عکاسی طبیعت</a></h3>
-                <h4><a href="portfolio.html">ورود</a></h4>
+                <h3 class="transition"><a href="portfolio.html">گالری هنری</a></h3>
             </div>
         </div>
         <!-- Hero title end  -->
