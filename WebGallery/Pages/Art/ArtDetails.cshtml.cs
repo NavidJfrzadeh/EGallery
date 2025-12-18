@@ -15,7 +15,7 @@ public class ArtDetailsModel(IArtService _artService) : PageModel
         if (!result.IsSuccess)
         {
             TempData["ErrorMessage"] = result.Message;
-            return Page();
+            return RedirectToPage("/Art/ArtMenu");
         }
 
         artViewModel = new ArtViewModel(result.Data!);

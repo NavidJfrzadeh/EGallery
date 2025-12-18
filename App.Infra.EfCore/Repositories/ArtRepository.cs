@@ -32,7 +32,7 @@ public class ArtRepository(AppDbContext _context, SiteSettings _siteSettings) : 
 
         var arts = await query.AsNoTracking()
             .Skip((pageNumber - 1) * _siteSettings.PageSize)
-            .Take(10)
+            .Take(_siteSettings.PageSize)
             .Select(a => new ArtListDto
             {
                 Id = a.Id,
@@ -42,7 +42,7 @@ public class ArtRepository(AppDbContext _context, SiteSettings _siteSettings) : 
 
         return new PageResult<ArtListDto>()
         {
-            Items = arts,
+            Items = arts.Count <= 0 ? new List<ArtListDto>() : arts,
             PageNumber = pageNumber,
             TotalPages = (int)Math.Ceiling(totalArts / (double)_siteSettings.PageSize)
         };

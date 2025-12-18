@@ -22,9 +22,12 @@ public class ArtService(IArtRepository _artRepo) : IArtService
 
     public async Task<Result<PageResult<ArtListDto>>> GetByPage(int pageNumber = 1, CancellationToken cancellationToken = default)
     {
-        if (pageNumber <= 0)
+        if (pageNumber <= 0 || pageNumber > 1000)
             pageNumber = 1;
         var pageResult = await _artRepo.GetByPage(pageNumber, cancellationToken);
+        
+        if (!pageResult.Items.Any())
+            return Result<PageResult<ArtListDto>>.Failure("موردی یافت نشد", new PageResult<ArtListDto>());
 
         return Result<PageResult<ArtListDto>>.Success(string.Empty, pageResult);
     }

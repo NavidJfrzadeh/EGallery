@@ -1,0 +1,91 @@
+﻿@page
+@model WebGallery.Pages.Home.ContactUsModel
+@{
+}
+
+<!--  Page title    -->
+<div class="fixed-title"><span>تماس</span></div>
+<!--  Page title end   -->
+<!--  Page navigation   -->
+<div class="scroll-page-nav">
+    <ul>
+        <li><a href="#sec1"></a></li>
+        <li><a href="#sec3"></a></li>
+    </ul>
+</div>
+<!--  Page navigation  end -->
+<div class="content full-height">
+    <!--  Page title section   -->
+    <section class="parallax-section">
+        <div class="overlay"></div>
+        <div class="bg" style="background-image:url(/Assets/images/bg/59.jpg)" data-top-bottom="transform: translateY(200px);" data-bottom-top="transform: translateY(-400px);"></div>
+        <div class="container">
+            <h2>تماس</h2>
+            <div class="separator"></div>
+            <h3 class="subtitle">لورم ایپسوم متن ساختگی با تولید سادگی نامفهوم از صنعت چاپ و با استفاده </h3>
+        </div>
+        <a class="custom-scroll-link sect-scroll" href="#sec1"><i class="fa fa-angle-double-down"></i></a>
+    </section>
+    <!--  Page title section end  -->
+    <!--  Section contact info   -->
+    <section class="section-columns" id="sec1">
+        <div class="section-columns-img">
+            <div class="bg" style="background-image:url(/Assets/images/bg/22.jpg)"></div>
+        </div>
+        <div class="section-columns-text">
+            <div class="custom-inner">
+                <div class="container">
+                    <h2>در ارتباط باشید</h2>
+                    <div class="separator"></div>
+                    <div class="clearfix"></div>
+                    <h3 class="subtitle">لورم ایپسوم متن ساختگی با تولید سادگی نامفهوم از صنعت چاپ و با استفاده</h3>
+                    <p>لورم ایپسوم متن ساختگی با تولید سادگی نامفهوم از صنعت چاپ و با استفاده از طراحان گرافیک است. چاپگرها و متون بلکه روزنامه و مجله در ستون و سطرآنچنان که لازم است و برای شرایط فعلی تکنولوژی مورد نیاز و کاربردهای متنوع با هدف بهبود ابزارهای کاربردی می باشد. کتابهای زیادی در شصت و سه درصد گذشته، حال و آینده شناخت فراوان جامعه و متخصصان را می</p>
+                    <ul class="contact-list no-dec">
+                        <li><span>آدرس : </span><a href="#">تبریز، فلکه دانشگاه، برج بلور، پلاک 456</a></li>
+                        <li><span>تلفن: </span><span class="ltr-text">(+98) 123 456 789</span></li>
+                        <li><span>ایمیل : </span><a href="#">yourmail@domain.com</a></li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </section>
+    <!--  Section contact info end   -->
+    <!--  Section social   -->
+    <section class="no-padding">
+        <div class="content">
+            <div class="inline-facts-holder">
+                <div class="inline-facts">
+                    <h6><a href="#">فیسبوک</a></h6>
+                </div>
+                <div class="inline-facts">
+                    <h6><a href="#">توییتر</a></h6>
+                </div>
+                <div class="inline-facts">
+                    <h6><a href="#">اینستاگرام</a></h6>
+                </div>
+                <div class="inline-facts">
+                    <h6><a href="#">پینترست</a></h6>
+                </div>
+            </div>
+        </div>
+    </section>
+    <!-- social end  -->
+    <!--  Section contact form  -->
+    <section class="flat-form" id="sec3">
+        <div class="container">
+            <h2>برای ما بنویسید</h2>
+            <div class="separator-image"><img src="~/Assets/images/separator2.png" alt=""></div>
+            <div id="contact-form">
+                <div id="message"></div>
+                <form asp-action="" method="post" name="contactform" id="contactform">
+                    <input name="name" type="text" id="name" class="inputForm2" placeholder="نام *" required>
+                    <input name="email" type="email" id="email" placeholder="* ایمیل" dir="ltr" required>
+                    <textarea name="comments" id="comments" placeholder="پیام *" required></textarea>
+                    <input type="submit" class="send_message transition" id="submit" value="ارسال پیام">
+                </form>
+            </div>
+        </div>
+    </section>
+    <!--  Section contact form end  -->
+</div>
+<!-- Content end  -->

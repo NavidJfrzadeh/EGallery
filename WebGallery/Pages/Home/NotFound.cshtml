@@ -1,0 +1,26 @@
+﻿@page
+@model WebGallery.Pages.Home.NotFoundModel
+@{
+}
+
+<!--=============== Content   ===============-->
+<div class="content full-height">
+    <div class="fixed-title"><span>صفحه یافت نشد</span></div>
+    <!--=============== background  ===============-->
+    <div class="full-height-wrap fixed-wrap">
+        <div class="bg" style="background-image:url(/Assets/images/bg/22.jpg)"></div>
+        <div class="overlay"></div>
+    </div>
+    <!--background  end  -->
+    <!--=============== custom-inner ===============-->
+    <div class="custom-inner error-page display-centered">
+        <div class="container">
+            <h2>404</h2>
+            <div class="separator-image"><img src="~/Assets/images/separator.png" alt=""></div>
+            <h3>صفحه ای که به دنبال آن هستید یافت نشد.</h3>
+            <a asp-page="/Home/Index" class=" btn anim-button  trans-btn wt-btn  transition"><span>بازگشت به صفحه خانه</span><i class="fa fa-home"></i></a>
+        </div>
+    </div>
+    <!-- custom-inner end  -->
+</div>
+<!-- Content end  -->

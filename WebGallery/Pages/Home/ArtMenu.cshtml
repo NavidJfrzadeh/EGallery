@@ -4,6 +4,15 @@
     ViewData["Title"] = "Art Menu";
 }
 
+@if (!string.IsNullOrEmpty(TempData["ErrorMessage"] as string))
+{
+    <div class="container fs-3 col-3 pt-4">
+        <div class="alert alert-warning" role="alert">
+            @TempData["ErrorMessage"]!.ToString()
+        </div>
+    </div>
+}
+
 <div class="fixed-title"><span>نمونه‌کارها</span></div>
 <!-- portfolio counter -->
 <div class="count-folio">
@@ -33,23 +42,53 @@
             <!-- filters end -->
         </div>
         <div class="gallery-items    grid-big-pad three-coulms   vis-port-info">
-            @foreach (var item in Model.pageResult.Items ?? new())
+            @foreach (var item in Model.pageResult!.Items)
             {
                 <div class="gallery-item travel">
                     <div class="grid-item-holder">
                         <div class="box-item">
                             <a asp-page="/Art/ArtDetails" asp-route-id="@item.Id">
+                                @* <a href="/Art/ArtDetails?Id=@item.Id"> *@
                                 <span class="overlay"></span>
-                                <img class="img-fluid w-25" src=@item.MainImage alt="نمونه کار">
+                                <img src=@item.MainImage alt="@item.ProjectName">
                             </a>
                         </div>
                         <div class="grid-item ">
-                            @* <h3><a asp-page="/Art/ArtDetails" asp-route-id="@item.Id" class="ajax portfolio-link">@item.Title</a></h3> *@
                             <span><a asp-page="/Art/ArtDetails" asp-route-id="@item.Id" class="ajax portfolio-link">@item.ProjectName</a></span>
+                            @* <span><a href="/Art/ArtDetails?Id=@item.Id" class="ajax portfolio-link">@item.ProjectName</a></span> *@
                         </div>
                     </div>
                 </div>
             }
         </div>
+        <!-- Pagination -->
+        @if (Model.pageResult != null && Model.pageResult.TotalPages > 1)
+        {
+            <nav aria-label="Page navigation">
+                <ul class="pagination justify-content-center">
+                    <!-- Previous -->
+                    <li class="page-item @(Model.pageResult.PageNumber == 1 ? "disabled" : "")">
+                        <a class="page-link" asp-page="/Home/ArtMenu" asp-route-pageNumber="@(Model.pageResult.PageNumber - 1)" aria-label="Previous">
+                            <span aria-hidden="true">&laquo;</span>
+                        </a>
+                    </li>
+
+                    <!-- Page numbers -->
+                    @for (int i = 1; i <= Model.pageResult.TotalPages; i++)
+                    {
+                        <li class="page-item @(i == Model.pageResult.PageNumber ? "active" : "")">
+                            <a class="page-link" asp-page="/Home/ArtMenu" asp-route-pageNumber="@i">@i</a>
+                        </li>
+                    }
+
+                    <!-- Next -->
+                    <li class="page-item @(Model.pageResult.PageNumber == Model.pageResult.TotalPages ? "disabled" : "")">
+                        <a class="page-link" asp-page="/Home/ArtMenu" asp-route-pageNumber="@(Model.pageResult.PageNumber + 1)" aria-label="Next">
+                            <span aria-hidden="true">&raquo;</span>
+                        </a>
+                    </li>
+                </ul>
+            </nav>
+        }
     </section>
 </div>

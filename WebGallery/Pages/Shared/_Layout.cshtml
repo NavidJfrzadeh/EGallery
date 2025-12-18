@@ -1,17 +1,17 @@
 ﻿<!DOCTYPE HTML>
-<html lang="fa" dir="rtl">
+<html lang="fa" dir="rtl" ontouchmove>
 <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>@ViewData["Title"] - WebGallery</title>
-    <script type="importmap"></script>
     <link rel="stylesheet" href="~/lib/bootstrap/dist/css/bootstrap.min.css" />
     <link rel="stylesheet" href="~/WebGallery.styles.css" asp-append-version="true" />
     <!--=============== css  ===============-->
     <link type="text/css" rel="stylesheet" href="~/Assets/css/reset.css">
     <link type="text/css" rel="stylesheet" href="~/Assets/css/plugins.css">
     <link type="text/css" rel="stylesheet" href="~/Assets/css/style.css">
-    <link type="text/css" rel="stylesheet" href="~/Assets/css/yourstyle.css"><!--=============== favicons ===============-->
+    <link type="text/css" rel="stylesheet" href="~/Assets/css/yourstyle.css">
+    <!--=============== favicons ===============-->
     <link rel="shortcut icon" href="~/Assets/images/favicon.ico">
 </head>
 <body>
@@ -36,9 +36,8 @@
                 <div class="nav-holder">
                     <nav>
                         <ul>
-                            <li><a asp-page="/Home/ArtMenu">تماس</a></li>
-                            <li><a asp-page="/Home/ArtMenu">درباره ما</a></li>
-                            <li><a asp-page="/Home/ArtMenu">بلاگ</a></li>
+                            <li><a asp-page="/Home/ContactUs">تماس</a></li>
+                            <li><a asp-page="/Home/AboutUs">درباره ما</a></li>
                             <li><a asp-page="/Home/ArtMenu">نمونه‌کارها</a></li>
                             <li>
                                 <a>پروژه ها</a>
