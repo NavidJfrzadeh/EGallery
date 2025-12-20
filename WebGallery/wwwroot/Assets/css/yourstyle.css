@@ -1,3 +1,88 @@
-/*******************************************************************************
- Add your custom css styles here
- *******************************************************************************/
+﻿.content-holder.scale-bg2 {
+    background-image: url('/Arts/bg/ArtBG.jpg');
+    background-position: center center;
+    background-repeat: no-repeat;
+    background-size: cover;
+    background-attachment: fixed;
+}
+
+
+/*Search Section*/
+.search-box {
+    position: relative;
+    width: 100%;
+    max-width: 600px;
+    margin: 0 auto; /* اگر می‌خوای وسط صفحه باشه */
+    background: white;
+    border-radius: 60px;
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.2);
+    overflow: hidden;
+    transition: all 0.4s ease;
+}
+
+    .search-box:hover {
+        box-shadow: 0 15px 40px rgba(0, 0, 0, 0.3);
+    }
+
+.search-input {
+    width: 100%;
+    padding: 20px 70px 20px 30px;
+    font-size: 18px;
+    font-family: 'Tahoma', sans-serif; /* یا فونت سایت خودت */
+    border: none;
+    outline: none;
+    background: transparent;
+}
+
+.search-button {
+    position: absolute;
+    top: 0;
+    left: 0;
+    height: 100%;
+    width: 70px;
+    background: transparent;
+    border: none;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.search-icon {
+    width: 28px;
+    height: 28px;
+    fill: #667eea;
+    transition: fill 0.3s ease, transform 0.3s ease;
+}
+
+.search-button:hover .search-icon {
+    fill: #764ba2;
+    transform: scale(1.15);
+}
+
+/* انیمیشن موقع فوکوس روی ورودی */
+.search-box:focus-within {
+    transform: scale(1.03);
+}
+
+/* ریسپانسیو برای موبایل */
+@media (max-width: 480px) {
+    .search-input {
+        font-size: 16px;
+        padding: 18px 60px 18px 25px;
+    }
+
+    .search-button {
+        width: 60px;
+    }
+
+    .search-icon {
+        width: 24px;
+        height: 24px;
+    }
+
+    .search-box {
+        max-width: 100%;
+    }
+}
+/*Search Section*/

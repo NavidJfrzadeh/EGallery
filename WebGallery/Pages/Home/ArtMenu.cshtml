@@ -4,6 +4,36 @@
     ViewData["Title"] = "Art Menu";
 }
 
+<style>
+    .gallery-items .box-item {
+        width: 100%;
+        height: 385px; /* ارتفاع دلخواه */
+        overflow: hidden;
+        position: relative;
+    }
+
+        .gallery-items .box-item img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover; /* کلیدی‌ترین خط */
+            display: block;
+        }
+
+        /* جلوگیری از به‌هم‌ریختگی hover قالب */
+        .gallery-items .box-item a {
+            display: block;
+            width: 100%;
+            height: 100%;
+        }
+
+    media (max-width: 768px) {
+        .gallery-items .box-item {
+            height: 180px;
+        }
+    }
+</style>
+
+
 @if (!string.IsNullOrEmpty(TempData["ErrorMessage"] as string))
 {
     <div class="container fs-3 col-3 pt-4">
@@ -25,65 +55,78 @@
         <div class="container">
             <!--  portfolio header -->
             <div class="content-logo">
-                <img src="~/Assets/images/content-logo.png" alt="">
+                <img src="~/Assets/images/content-logo.png" alt="logo">
             </div>
-            <div class="separator separator-image"><img src="~/Assets/images/separator2.png" alt=""></div>
-            <h3 class="subtitle" style="color:#000;">لورم ایپسوم متن ساختگی با تولید سادگی نامفهوم از صنعت چاپ </h3>
+            <div class="separator separator-image pb-5"><img src="~/Assets/images/separator2.png" alt="separator"></div>
+            <!--Search Section-->
+            <div class="search-box">
+                <form asp-page-handler="Search" method="post">
+                    <input type="text"
+                           name="searchText"
+                           class="search-input"
+                           placeholder="جست‌ و جو..."
+                           required
+                           autocomplete="off">
+                    <button type="submit" class="search-button">
+                        <svg class="search-icon" viewBox="0 0 24 24">
+                            <path d="M23.7 22.3l-6.4-6.4a9.5 9.5 0 1 0-1.4 1.4l6.4 6.4c.4.4 1 .4 1.4 0s.4-1 0-1.4zM2 9.5a7.5 7.5 0 1 1 15 0 7.5 7.5 0 0 1-15 0z" />
+                        </svg>
+                    </button>
+                </form>
+            </div>
             <!--  portfolio header end-->
             <!-- Filters-->
             <div class="filter-holder inline-filters">
                 <div class="gallery-filters">
-                    <a href="#" class="gallery-filter gallery-filter-active" data-filter="*">همه آلبوم ها</a>
-                    <a href="#" class="gallery-filter " data-filter=".travel">گردشگری</a>
-                    <a href="#" class="gallery-filter" data-filter=".nature">طبیعت</a>
-                    <a href="#" class="gallery-filter" data-filter=".comercial">تبلیغاتی</a>
+                    <a href="#" class="gallery-filter gallery-filter-active" data-filter="*">همه</a>
+                    <a href="#" class="gallery-filter " data-filter=".a">دسته بندی1</a>
+                    <a href="#" class="gallery-filter" data-filter=".b">دسته بندی2</a>
+                    <a href="#" class="gallery-filter" data-filter=".c">دسته بندی3</a>
                 </div>
             </div>
             <!-- filters end -->
         </div>
         <div class="gallery-items    grid-big-pad three-coulms   vis-port-info">
-            @foreach (var item in Model.pageResult!.Items)
+            @foreach (var item in Model.PageResult!.Items)
             {
-                <div class="gallery-item travel">
+                <div class="gallery-item a">
                     <div class="grid-item-holder">
                         <div class="box-item">
                             <a asp-page="/Art/ArtDetails" asp-route-id="@item.Id">
-                                @* <a href="/Art/ArtDetails?Id=@item.Id"> *@
                                 <span class="overlay"></span>
                                 <img src=@item.MainImage alt="@item.ProjectName">
                             </a>
                         </div>
                         <div class="grid-item ">
                             <span><a asp-page="/Art/ArtDetails" asp-route-id="@item.Id" class="ajax portfolio-link">@item.ProjectName</a></span>
-                            @* <span><a href="/Art/ArtDetails?Id=@item.Id" class="ajax portfolio-link">@item.ProjectName</a></span> *@
                         </div>
                     </div>
                 </div>
             }
         </div>
         <!-- Pagination -->
-        @if (Model.pageResult != null && Model.pageResult.TotalPages > 1)
+        @if (Model.PageResult != null && Model.PageResult.TotalPages > 1)
         {
             <nav aria-label="Page navigation">
                 <ul class="pagination justify-content-center">
                     <!-- Previous -->
-                    <li class="page-item @(Model.pageResult.PageNumber == 1 ? "disabled" : "")">
-                        <a class="page-link" asp-page="/Home/ArtMenu" asp-route-pageNumber="@(Model.pageResult.PageNumber - 1)" aria-label="Previous">
+                    <li class="page-item @(Model.PageResult.PageNumber == 1 ? "disabled" : "")">
+                        <a class="page-link" asp-page="/Home/ArtMenu" asp-route-pageNumber="@(Model.PageResult.PageNumber - 1)" aria-label="Previous">
                             <span aria-hidden="true">&laquo;</span>
                         </a>
                     </li>
 
                     <!-- Page numbers -->
-                    @for (int i = 1; i <= Model.pageResult.TotalPages; i++)
+                    @for (int i = 1; i <= Model.PageResult.TotalPages; i++)
                     {
-                        <li class="page-item @(i == Model.pageResult.PageNumber ? "active" : "")">
+                        <li class="page-item @(i == Model.PageResult.PageNumber ? "active" : "")">
                             <a class="page-link" asp-page="/Home/ArtMenu" asp-route-pageNumber="@i">@i</a>
                         </li>
                     }
 
                     <!-- Next -->
-                    <li class="page-item @(Model.pageResult.PageNumber == Model.pageResult.TotalPages ? "disabled" : "")">
-                        <a class="page-link" asp-page="/Home/ArtMenu" asp-route-pageNumber="@(Model.pageResult.PageNumber + 1)" aria-label="Next">
+                    <li class="page-item @(Model.PageResult.PageNumber == Model.PageResult.TotalPages ? "disabled" : "")">
+                        <a class="page-link" asp-page="/Home/ArtMenu" asp-route-pageNumber="@(Model.PageResult.PageNumber + 1)" aria-label="Next">
                             <span aria-hidden="true">&raquo;</span>
                         </a>
                     </li>

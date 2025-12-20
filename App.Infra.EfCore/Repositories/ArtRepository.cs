@@ -28,10 +28,9 @@ public class ArtRepository(AppDbContext _context, SiteSettings _siteSettings) : 
     {
         var query = _context.Arts.AsNoTracking();
 
-        var totalArts = query.Count();
+        var totalArts = await query.CountAsync(cancellationToken);
 
-        var arts = await query.AsNoTracking()
-            .Skip((pageNumber - 1) * _siteSettings.PageSize)
+        var arts = await query.Skip((pageNumber - 1) * _siteSettings.PageSize)
             .Take(_siteSettings.PageSize)
             .Select(a => new ArtListDto
             {
@@ -42,7 +41,7 @@ public class ArtRepository(AppDbContext _context, SiteSettings _siteSettings) : 
 
         return new PageResult<ArtListDto>()
         {
-            Items = arts.Count <= 0 ? new List<ArtListDto>() : arts,
+            Items = arts.Count == 0 ? new List<ArtListDto>() : arts,
             PageNumber = pageNumber,
             TotalPages = (int)Math.Ceiling(totalArts / (double)_siteSettings.PageSize)
         };
@@ -56,5 +55,29 @@ public class ArtRepository(AppDbContext _context, SiteSettings _siteSettings) : 
             .Select(a => a.Images.Where(ai => ai.IsMain).First())
             .ToListAsync(cancellationToken);
         return images;
+    }
+
+    public async Task<PageResult<ArtListDto>> SearchArts(string text, int pageNumber, CancellationToken cancellationToken)
+    {
+        var query = _context.Arts.AsNoTracking()
+            .Where(a => a.ProjectName.Contains(text));
+
+        var totalArts = await query.CountAsync(cancellationToken);
+
+        var arts = await query.Skip((pageNumber - 1) * _siteSettings.PageSize)
+            .Take(_siteSettings.PageSize)
+            .Select(a => new ArtListDto
+            {
+                Id = a.Id,
+                MainImage = a.Images.First(ai => ai.IsMain).ImagePath,
+                ProjectName = a.ProjectName
+            }).ToListAsync(cancellationToken);
+
+        return new PageResult<ArtListDto>()
+        {
+            Items = arts.Count == 0 ? new List<ArtListDto>() : arts,
+            PageNumber = pageNumber,
+            TotalPages = (int)Math.Ceiling(totalArts / (double)_siteSettings.PageSize)
+        };
     }
 }

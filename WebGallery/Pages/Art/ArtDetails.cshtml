@@ -1,7 +1,59 @@
 ﻿@page
 @model WebGallery.Pages.Art.ArtDetailsModel
 @{
+    ViewData["Title"] = Model.artViewModel!.ProjectName;
 }
+
+<style>
+
+    .vertical-gallery.two-columns-box {
+        display: grid;
+        grid-template-columns: repeat(2, 1fr); /* دو ستون */
+        gap: 16px;
+    }
+
+        .vertical-gallery.two-columns-box .box-item {
+            width: 100%;
+            height: 260px; /* ارتفاع یکسان */
+            overflow: hidden;
+            position: relative;
+        }
+
+            .vertical-gallery.two-columns-box .box-item img {
+                width: 100%;
+                height: 100%;
+                object-fit: cover; /* هم‌اندازه بدون کشیدگی */
+                display: block;
+            }
+
+            .vertical-gallery.two-columns-box .box-item a {
+                display: block;
+                width: 100%;
+                height: 100%;
+            }
+
+    media (max-width: 768px) {
+        .vertical-gallery.two-columns-box {
+            grid-template-columns: 1fr;
+        }
+
+            .vertical-gallery.two-columns-box .box-item {
+                height: 200px;
+            }
+    }
+</style>
+
+
+
+@if (!string.IsNullOrEmpty(TempData["ErrorMessage"] as string))
+{
+    <div class="container fs-3 col-3 pt-4">
+        <div class="alert alert-warning" role="alert">
+            @TempData["ErrorMessage"]!.ToString()
+        </div>
+    </div>
+}
+
 <!-- Fixed title-->
 <div class="fixed-title"><span>عنوان پروژه</span></div>
 <!-- Page navigation-->
@@ -13,7 +65,7 @@
         <div class="bg" style="background-image:url(@Model.artViewModel!.MainImg.Replace("\\", "/")" data-top-bottom="transform: translateY(200px);" data-bottom-top="transform: translateY(-400px);"></div>
         <div class="container">
             <h2>عنوان پروژه </h2>
-            <div class="separator-image"><img src="@Model.artViewModel.MainImg" alt=""></div>
+            <div class="separator-image"><img src="~/Assets/images/separator.png" alt="separator"></div>
             <h3 class="subtitle">لورم ایپسوم متن ساختگی با تولید سادگی نامفهوم از صنعت چاپ و با استفاده </h3>
         </div>
         <a class="custom-scroll-link sect-scroll" href="#sec1"><i class="fa fa-angle-double-down"></i></a>
@@ -26,7 +78,7 @@
             <div class="row">
                 <!--  project images -->
                 <div class="col-md-7">
-                    <div class="project-box">
+                    @* <div class="project-box">
                         <!-- slider-->
                         <div class="custom-slider-holder with-bottom-space">
                             <div class="custom-slider owl-carousel">
@@ -54,7 +106,7 @@
                         </div>
                         <!-- slider end-->
                         <p>لورم ایپسوم متن ساختگی با تولید سادگی نامفهوم از صنعت چاپ و با استفاده از طراحان گرافیک است. چاپگرها و متون بلکه روزنامه و مجله در ستون و سطرآنچنان که لازم است و برای شرایط فعلی تکنولوژی مورد نیاز و کاربردهای متنوع با هدف بهبود ابزارهای کاربردی می باشد. کتابهای زیادی در شصت و سه درصد</p>
-                    </div>
+                    </div> *@
                     <!--  popup gallery -->
                     <div class="vertical-gallery popup-gallery two-columns-box">
                         @foreach (var item in Model.artViewModel.ImageAddresses)

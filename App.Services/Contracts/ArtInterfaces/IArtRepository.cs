@@ -9,4 +9,5 @@ public interface IArtRepository
     Task<ArtDto> GetById(int id, CancellationToken cancellationToken);
     Task<PageResult<ArtListDto>> GetByPage(int pageNumber, CancellationToken cancellationToken);
     Task<List<ArtImage>> GetRecentImage(CancellationToken cancellationToken);
+    Task<PageResult<ArtListDto>> SearchArts(string text,int pageNumber, CancellationToken cancellationToken);
 }

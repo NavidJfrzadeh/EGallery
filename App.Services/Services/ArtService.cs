@@ -22,12 +22,23 @@ public class ArtService(IArtRepository _artRepo) : IArtService
 
     public async Task<Result<PageResult<ArtListDto>>> GetByPage(int pageNumber = 1, CancellationToken cancellationToken = default)
     {
-        if (pageNumber <= 0 || pageNumber > 1000)
+        if (pageNumber > 1000)
             pageNumber = 1;
         var pageResult = await _artRepo.GetByPage(pageNumber, cancellationToken);
-        
+
         if (!pageResult.Items.Any())
             return Result<PageResult<ArtListDto>>.Failure("موردی یافت نشد", new PageResult<ArtListDto>());
+
+        return Result<PageResult<ArtListDto>>.Success(string.Empty, pageResult);
+    }
+    public async Task<Result<PageResult<ArtListDto>>> SearchArts(string text, int pageNumber, CancellationToken cancellationToken)
+    {
+        if (pageNumber > 1000)
+            pageNumber = 1;
+        var pageResult = await _artRepo.SearchArts(text, pageNumber, cancellationToken);
+
+        if (!pageResult.Items.Any())
+            return Result<PageResult<ArtListDto>>.Failure("موردی یافت نشد، کلمه‌ای دیگر را وارد کنید", new PageResult<ArtListDto>());
 
         return Result<PageResult<ArtListDto>>.Success(string.Empty, pageResult);
     }
@@ -36,4 +47,5 @@ public class ArtService(IArtRepository _artRepo) : IArtService
     {
         return await _artRepo.GetRecentImage(cancellationToken);
     }
+
 }
