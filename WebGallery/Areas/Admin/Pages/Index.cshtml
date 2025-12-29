@@ -5,3 +5,11 @@
     ViewData["Title"] = "صفحه اصلی";
 }
 
+@if (!string.IsNullOrEmpty(TempData["ErrorMessage"] as string))
+{
+    <div class="container fs-3 col-3 pt-4">
+        <div class="alert alert-warning" role="alert">
+            @TempData["ErrorMessage"]!.ToString()
+        </div>
+    </div>
+}

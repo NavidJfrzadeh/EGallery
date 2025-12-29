@@ -1,4 +1,7 @@
 <Solution>
+  <Folder Name="/0.Framework/">
+    <Project Path="Framework/Framework.csproj" Id="295e559a-444c-414e-91f2-165170c62c9b" />
+  </Folder>
   <Folder Name="/1.Domain/">
     <Project Path="App.Domain/App.Domain.csproj" />
   </Folder>

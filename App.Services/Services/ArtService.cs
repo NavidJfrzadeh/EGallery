@@ -2,6 +2,7 @@
 using App.Domain.Entities._0.Common;
 using App.Domain.Entities.ArtAgg.Dtos;
 using App.Services.Contracts.ArtInterfaces;
+using Framework;
 
 namespace App.Services.Services;
 
@@ -12,12 +13,14 @@ public class ArtService(IArtRepository _artRepo) : IArtService
         if (id <= 0)
             return Result<ArtDto>.Failure("شناسه یا آیدی را درست وارد کنید", new ArtDto());
 
-        var art = await _artRepo.GetById(id, cancellationToken);
+        var artDto = await _artRepo.GetById(id, cancellationToken);
+        artDto.PerCreatedAt = artDto.CreatedAt.ToPersianDate();
+        artDto.PerFinishedAt = artDto.FinishedAt.ToPersianDate();
 
-        if (art.Id == 0)
+        if (artDto.Id == 0)
             return Result<ArtDto>.Failure("موردی یافت نشد", new ArtDto());
 
-        return Result<ArtDto>.Success(string.Empty, art);
+        return Result<ArtDto>.Success(string.Empty, artDto);
     }
 
     public async Task<Result<PageResult<ArtListDto>>> GetByPage(int pageNumber = 1, CancellationToken cancellationToken = default)

@@ -12,6 +12,8 @@ public class Art
     public int Id { get; set; }
     [MaxLength(300)]
     public required string ProjectName { get; set; }
+    [MaxLength(500)]
+    public string CityName { get; set; }
     [MaxLength(4000)]
     public required string Description { get; set; }
     public List<ArtImage> Images { get; private set; }

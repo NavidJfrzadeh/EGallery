@@ -20,6 +20,9 @@ public class ArtRepository(AppDbContext _context, SiteSettings _siteSettings) : 
                 Description = a.Description,
                 Images = a.Images.Where(ai => !ai.IsMain).Select(ai => ai.ImagePath).ToList(),
                 MainImage = a.Images.First(ai => ai.IsMain).ImagePath,
+                CreatedAt = a.CreatedAt,
+                FinishedAt = a.FinishedAt,
+                CityName = a.CityName
             }).SingleOrDefaultAsync(cancellationToken);
         return TargetArt ?? new();
     }

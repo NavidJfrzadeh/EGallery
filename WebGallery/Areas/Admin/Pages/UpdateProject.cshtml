@@ -1,0 +1,74 @@
+﻿@page
+@model WebGallery.Areas.Admin.Pages.UpdateProjectModel
+@{
+    Layout = "_AdminLayout";
+    ViewData["Title"] = "Edit Project";
+}
+
+<head>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/persian-datepicker@1.2.0/dist/css/persian-datepicker.min.css">
+</head>
+
+<form method="post" class="row g-3">
+    <div class="col-md-6">
+        <label asp-for="@Model.artUpdateModel!.ProjectName" class="form-label"></label>
+        <input asp-for="@Model.artUpdateModel!.ProjectName" class="form-control">
+    </div>
+    <div class="col-md-6">
+        <label asp-for="@Model.artUpdateModel!.CityName" class="form-label"></label>
+        <input asp-for="@Model.artUpdateModel!.CityName" class="form-control" placeholder="تهران،مشهد...">
+    </div>
+    <div class="col-md-3">
+        <label asp-for="@Model.artUpdateModel!.CreatedAt" class="form-label"></label>
+        <input asp-for="@Model.artUpdateModel!.CreatedAt"
+               class="form-control persian-datepicker"
+               autocomplete="off" />
+    </div>
+
+    <div class="col-md-3">
+        <label asp-for="@Model.artUpdateModel!.FinishedAt" class="form-label"></label>
+        <input asp-for="@Model.artUpdateModel!.FinishedAt"
+               class="form-control persian-datepicker"
+               autocomplete="off" />
+    </div>
+
+
+    <div class="input-group">
+        <span class="input-group-text">توضیحات</span>
+        <textarea asp-for="@Model.artUpdateModel!.Description" class="form-control" aria-label="توضیحات"></textarea>
+    </div>
+
+    <div class="input-group mb-3">
+        <input asp-for="@Model.artUpdateModel!.MainImg" type="file" class="form-control">
+        <label asp-for="@Model.artUpdateModel!.MainImg" class="input-group-text">بارگذاری تصویر</label>
+    </div>
+
+    <div class="col-12">
+        <button type="submit" class="btn btn-primary">دخیره</button>
+    </div>
+</form>
+
+@section Scripts {
+    <script src="https://cdn.jsdelivr.net/npm/persian-date@1.1.0/dist/persian-date.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/persian-datepicker@1.2.0/dist/js/persian-datepicker.min.js"></script>
+
+    <script>
+        $(document).ready(function () {
+            $('.persian-datepicker').persianDatepicker({
+                format: 'YYYY/MM/DD',
+                initialValue: false,
+                autoClose: true,
+                calendar: {
+                    persian: {
+                        locale: 'fa'
+                    }
+                },
+                toolbox: {
+                    calendarSwitch: {
+                        enabled: false
+                    }
+                }
+            });
+        });
+    </script>
+}

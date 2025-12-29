@@ -10,8 +10,6 @@ public class ArtMenuModel(IArtService _artService) : PageModel
 {
     [BindProperty]
     public PageResult<ArtListDto>? PageResult { get; set; } = new();
-    [BindProperty]
-    public PageResult<ArtListDto>? SearchResult { get; set; } = new();
 
     public async Task OnGet(int pageNumber = 1, CancellationToken cancellationToken = default)
     {
