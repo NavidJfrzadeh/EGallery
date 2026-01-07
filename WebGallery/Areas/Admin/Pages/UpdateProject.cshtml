@@ -6,10 +6,10 @@
 }
 
 <head>
-    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/persian-datepicker@1.2.0/dist/css/persian-datepicker.min.css">
+    <link rel="stylesheet" href="~/lib/persian-datepicker/persian-datepicker.min.css">
 </head>
 
-<form method="post" class="row g-3">
+<form method="post" class="row g-3" enctype="multipart/form-data">
     <div class="col-md-6">
         <label asp-for="@Model.artUpdateModel!.ProjectName" class="form-label"></label>
         <input asp-for="@Model.artUpdateModel!.ProjectName" class="form-control">
@@ -38,10 +38,71 @@
         <textarea asp-for="@Model.artUpdateModel!.Description" class="form-control" aria-label="توضیحات"></textarea>
     </div>
 
-    <div class="input-group mb-3">
-        <input asp-for="@Model.artUpdateModel!.MainImg" type="file" class="form-control">
-        <label asp-for="@Model.artUpdateModel!.MainImg" class="input-group-text">بارگذاری تصویر</label>
-    </div>
+    @if (!string.IsNullOrEmpty(Model.artUpdateModel!.MainImagePath))
+    {
+        <div class="mb-4">
+            <label class="form-label fw-bold">عکس اصلی</label>
+
+            <div class="card" style="width: 18rem;">
+                <img id="mainImgPreview"
+                     src="@Model.artUpdateModel.MainImagePath"
+                     class="card-img-top"
+                     style="object-fit:cover;height:200px" />
+
+                <div class="card-body">
+                    <input asp-for="@Model.artUpdateModel.MainImageFile"
+                           type="file"
+                           class="form-control"
+                           accept="image/*"
+                           onchange="previewMainImage(this)" />
+
+                    <small class="text-muted">
+                        تصویر اصلی
+                    </small>
+                </div>
+            </div>
+        </div>
+    }
+
+
+    @if (Model.artUpdateModel.ImagesPaths.Any())
+    {
+        <div class="mb-4">
+            <label class="form-label fw-bold">گالری تصاویر</label>
+
+            <div class="row row-cols-1 row-cols-md-4 g-3">
+                @for (int i = 0; i < Model.artUpdateModel.ImagesPaths.Count; i++)
+                {
+                    <div class="col">
+                        <div class="card h-100">
+                            <img id="preview-@i"
+                                 src="@Model.artUpdateModel.ImagesPaths[i]"
+                                 class="card-img-top"
+                                 style="height:150px;object-fit:cover" />
+
+                            <div class="card-body p-2">
+                                <input type="file"
+                                       name="ReplaceImages[@i]"
+                                       class="form-control form-control-sm mb-1"
+                                       accept="image/*"
+                                       onchange="previewGalleryImage(this, @i)" />
+
+                                <button type="submit"
+                                        name="handler"
+                                        value="DeleteImage"
+                                        formaction="?index=@i"
+                                        class="btn btn-danger btn-sm w-100">
+                                    حذف
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                }
+            </div>
+        </div>
+    }
+
+
 
     <div class="col-12">
         <button type="submit" class="btn btn-primary">دخیره</button>
@@ -49,8 +110,8 @@
 </form>
 
 @section Scripts {
-    <script src="https://cdn.jsdelivr.net/npm/persian-date@1.1.0/dist/persian-date.min.js"></script>
-    <script src="https://cdn.jsdelivr.net/npm/persian-datepicker@1.2.0/dist/js/persian-datepicker.min.js"></script>
+    <script src="~/lib/persian-datepicker/persian-date.min.js"></script>
+    <script src="~/lib/persian-datepicker/persian-datepicker.min.js"></script>
 
     <script>
         $(document).ready(function () {
@@ -71,4 +132,34 @@
             });
         });
     </script>
+
+    <!--For Main Image-->
+    <script>
+        function previewMainImage(input) {
+            if (input.files && input.files[0]) {
+                const reader = new FileReader();
+                reader.onload = e => {
+                    const img = document.getElementById('mainImgPreview');
+                    if (img) img.src = e.target.result;
+                };
+                reader.readAsDataURL(input.files[0]);
+            }
+        }
+    </script>
+
+    <!--for Other Images-->
+    <script>
+        function previewGalleryImage(input, index) {
+            if (input.files && input.files[0]) {
+                const reader = new FileReader();
+                reader.onload = e => {
+                    document.getElementById(`preview-${index}`).src = e.target.result;
+                };
+                reader.readAsDataURL(input.files[0]);
+            }
+        }
+    </script>
+
 }
+
+

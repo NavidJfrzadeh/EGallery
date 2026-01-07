@@ -1,6 +1,6 @@
 ﻿using App.Domain;
-using App.Domain.Entities;
 using App.Domain.Entities._0.Common;
+using App.Domain.Entities.ArtAgg;
 using App.Domain.Entities.ArtAgg.Dtos;
 using App.Infra.DataBase;
 using App.Services.Contracts.ArtInterfaces;

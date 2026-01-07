@@ -1,5 +1,5 @@
-﻿using App.Domain.Entities;
-using App.Domain.Entities.AdminAgg;
+﻿using App.Domain.Entities.AdminAgg;
+using App.Domain.Entities.ArtAgg;
 using Microsoft.EntityFrameworkCore;
 
 namespace App.Infra.DataBase;

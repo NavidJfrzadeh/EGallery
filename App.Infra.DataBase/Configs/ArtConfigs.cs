@@ -1,4 +1,4 @@
-﻿using App.Domain.Entities;
+﻿using App.Domain.Entities.ArtAgg;
 using Microsoft.EntityFrameworkCore;
 using Microsoft.EntityFrameworkCore.Metadata.Builders;
 

@@ -7,7 +7,7 @@ public class ArtDto
     public string CityName { get; set; }
     public string Description { get; set; }
     public string MainImage { get; set; }
-    public List<string>? Images { get; set; } = new();
+    public List<string> Images { get; set; } = new();
     public DateOnly CreatedAt { get; set; }
     public DateOnly FinishedAt { get; set; }
     public string PerCreatedAt { get; set; }

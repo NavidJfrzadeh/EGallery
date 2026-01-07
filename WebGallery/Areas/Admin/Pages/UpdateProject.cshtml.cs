@@ -25,7 +25,7 @@ public class UpdateProjectModel(IArtService _artService) : PageModel
         return Page();
     }
 
-    public async Task<IActionResult> OnPost(ArtUpdateModel artUpdateModel, CancellationToken cancellationToken)
+    public async Task<IActionResult> OnPost(CancellationToken cancellationToken)
     {
         if (!ModelState.IsValid)
         {
@@ -41,8 +41,8 @@ public class UpdateProjectModel(IArtService _artService) : PageModel
             Id = dto.Id;
             ProjectName = dto.ProjectName;
             Description = dto.Description;
-            MainImg = dto.MainImage;
-            ImageAddresses = dto.Images;
+            MainImagePath = dto.MainImage;
+            ImagesPaths = dto.Images!;
             CityName = dto.CityName;
             CreatedAt = dto.PerCreatedAt;
             FinishedAt = dto.PerFinishedAt;
@@ -54,20 +54,21 @@ public class UpdateProjectModel(IArtService _artService) : PageModel
         public int Id { get; set; }
         [DisplayName("نام پروژه")]
         [Required(ErrorMessage = "نام پروژه الزامی است")]
-        [MaxLength(50, ErrorMessage = "نام پروژه نباید بیشتر از 50 حرف باشد")]
+        [MaxLength(100, ErrorMessage = "نام پروژه نباید بیشتر از 50 حرف باشد")]
         public string ProjectName { get; set; }
         [DisplayName("توضیحات")]
         [Required(ErrorMessage = "توضیحات پروژه الزامی است")]
-        [MaxLength(50, ErrorMessage = "توضیحات نباید بیشتر از 500 حرف باشد")]
+        [MaxLength(4000, ErrorMessage = "توضیحات نباید بیشتر از 4000 حرف باشد")]
         public string Description { get; set; }
         [DisplayName("نام شهر")]
         [Required(ErrorMessage = "نام شهر را وارد کنید")]
-        [MaxLength(500, ErrorMessage = "تعداد حرف ها بیش از حد مجاز شد!")]
+        [MaxLength(100, ErrorMessage = "تعداد حرف ها بیش از حد مجاز شد!")]
         public string CityName { get; set; }
+        public string? MainImagePath { get; set; }
+        public List<string> ImagesPaths { get; set; } = new();
         [DisplayName("عکس اصلی")]
-        [Required(ErrorMessage = "عکسی برای پروژه انتخاب کنید")]
-        public string MainImg { get; set; }
-        public List<string> ImageAddresses { get; set; }
+        public IFormFile? MainImageFile { get; set; }
+        public List<IFormFile>? ImagesFiles { get; set; }
         [DisplayName("تاریخ شروع کار")]
         public string CreatedAt { get; set; }
         [DisplayName("تاریخ اتمام کار")]

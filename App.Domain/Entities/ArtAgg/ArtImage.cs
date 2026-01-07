@@ -1,6 +1,6 @@
 ﻿using System.ComponentModel.DataAnnotations;
 
-namespace App.Domain.Entities;
+namespace App.Domain.Entities.ArtAgg;
 
 public class ArtImage
 {
