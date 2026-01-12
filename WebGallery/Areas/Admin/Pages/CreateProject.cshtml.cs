@@ -23,6 +23,7 @@ public class CreateProjectModel(IArtService _artService) : PageModel
             return Page();
 
         var createDto = new ArtCreateDto(CreateModel!.ProjectName, CreateModel.CityName, CreateModel.Description, CreateModel.CreatedAt);
+        createDto.PerFinishedAt = CreateModel.FinishedAt;
 
         if (CreateModel!.MainImageFile != null)
         {
@@ -39,11 +40,11 @@ public class CreateProjectModel(IArtService _artService) : PageModel
         var result = await _artService.CreateProject(createDto);
         if (!result.IsSuccess)
         {
-            TempData["ErrorMessage"] = result.Message;
+            TempData["Message"] = result.Message;
             return Page();
         }
 
-        TempData["ErrorMessage"] = result.Message;
+        TempData["Message"] = result.Message;
         return RedirectToPage("Projects");
     }
 }

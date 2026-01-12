@@ -2,6 +2,7 @@ using App.Domain;
 using App.Infra.DataBase;
 using App.Infra.EfCore;
 using App.Services;
+using WebGallery.Middleware;
 
 var builder = WebApplication.CreateBuilder(args);
 
@@ -23,6 +24,8 @@ builder.Services.AddRepository();
 #endregion
 
 var app = builder.Build();
+
+app.UseExceptionMiddleware();
 
 // Configure the HTTP request pipeline.
 if (!app.Environment.IsDevelopment())

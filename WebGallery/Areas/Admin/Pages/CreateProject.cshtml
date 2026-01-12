@@ -16,6 +16,15 @@
 
 </head>
 
+@if (!string.IsNullOrEmpty(TempData["Message"] as string))
+{
+    <div class="container fs-3 col-3 pt-4">
+        <div class="alert alert-warning" role="alert">
+            @TempData["Message"]!.ToString()
+        </div>
+    </div>
+}
+
 <form method="post" class="row g-3" enctype="multipart/form-data">
     <div class="col-md-6">
         <label asp-for="@Model.CreateModel!.ProjectName" class="form-label"></label>

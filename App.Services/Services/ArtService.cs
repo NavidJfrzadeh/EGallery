@@ -30,7 +30,7 @@ public class ArtService(IArtRepository _artRepo) : IArtService
         var pageResult = await _artRepo.GetByPage(pageNumber, cancellationToken);
 
         if (!pageResult.Items.Any())
-            return Result<PageResult<ArtListDto>>.Failure("موردی یافت نشد", new PageResult<ArtListDto>());
+            return Result<PageResult<ArtListDto>>.Failure("موردی یافت نشد", pageResult);
 
         return Result<PageResult<ArtListDto>>.Success(string.Empty, pageResult);
     }
@@ -41,7 +41,7 @@ public class ArtService(IArtRepository _artRepo) : IArtService
         var pageResult = await _artRepo.SearchArts(text, pageNumber, cancellationToken);
 
         if (!pageResult.Items.Any())
-            return Result<PageResult<ArtListDto>>.Failure("موردی یافت نشد، کلمه‌ای دیگر را وارد کنید", new PageResult<ArtListDto>());
+            return Result<PageResult<ArtListDto>>.Failure("موردی یافت نشد، کلمه‌ای دیگر را وارد کنید", pageResult);
 
         return Result<PageResult<ArtListDto>>.Success(string.Empty, pageResult);
     }
@@ -72,7 +72,12 @@ public class ArtService(IArtRepository _artRepo) : IArtService
 
         var isCreated = await _artRepo.CreateProject(createDto);
         if (!isCreated)
+        {
+
+            FileService.DeleteFile(createDto.MainImagePath);
+            FileService.DeleteManyFiles(createDto.ImagesPath);
             return Result<bool>.Failure("مشکلی در ایجاد پروژه به وجود آمد", false);
+        }
 
         return Result<bool>.Success("با موفقیت ساخته شد", true);
     }

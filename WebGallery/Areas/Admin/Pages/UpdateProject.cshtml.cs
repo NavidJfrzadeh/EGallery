@@ -18,7 +18,7 @@ public class UpdateProjectModel(IArtService _artService) : PageModel
         var result = await _artService.GetById(id, cancellationToken);
         if (!result.IsSuccess)
         {
-            TempData["ErrorMessage"] = result.Message;
+            TempData["Message"] = result.Message;
             return RedirectToPage("Index");
         }
 
@@ -31,7 +31,7 @@ public class UpdateProjectModel(IArtService _artService) : PageModel
         var artResult = await _artService.GetById(artUpdateModel?.Id ?? 0, cancellationToken);
         if (!artResult.IsSuccess)
         {
-            TempData["ErrorMessage"] = artResult.Message;
+            TempData["Message"] = artResult.Message;
             return RedirectToPage("Index");
         }
 
@@ -62,6 +62,7 @@ public class UpdateProjectModel(IArtService _artService) : PageModel
         }
 
         var ResultUpdate = await _artService.UpdateProject(artDto);
+        TempData["Message"] = ResultUpdate.Message;
         return RedirectToPage("Projects");
     }
 

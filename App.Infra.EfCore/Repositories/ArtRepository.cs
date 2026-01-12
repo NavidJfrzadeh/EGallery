@@ -30,7 +30,7 @@ public class ArtRepository(AppDbContext _context, SiteSettings _siteSettings) : 
 
     public async Task<PageResult<ArtListDto>> GetByPage(int pageNumber, CancellationToken cancellationToken)
     {
-        var query = _context.Arts.AsNoTracking();
+        var query = _context.Arts.AsNoTracking().OrderByDescending(a => a.Id);
 
         var totalArts = await query.CountAsync(cancellationToken);
 
@@ -97,6 +97,7 @@ public class ArtRepository(AppDbContext _context, SiteSettings _siteSettings) : 
         };
         newProject.SetImages(createDto.Images);
 
+        await _context.Arts.AddAsync(newProject);
         return await _context.SaveChangesAsync() > 0;
     }
 

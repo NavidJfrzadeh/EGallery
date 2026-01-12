@@ -83,9 +83,9 @@
         else
         {
             <div class="col-4">
-                <label asp-for="@Model.artUpdateModel.MainImageFile" class="form-label">آپلود عکس اصلی</label>
-                <input asp-for="@Model.artUpdateModel.MainImageFile" type="file" class="form-control" />
-                <span asp-validation-for="@Model.artUpdateModel.MainImageFile" class="text-danger"></span>
+                <label asp-for="@Model.artUpdateModel!.MainImageFile" class="form-label">آپلود عکس اصلی</label>
+                <input asp-for="@Model.artUpdateModel!.MainImageFile" type="file" class="form-control" />
+                <span asp-validation-for="@Model.artUpdateModel!.MainImageFile" class="text-danger"></span>
             </div>
         }
     }
