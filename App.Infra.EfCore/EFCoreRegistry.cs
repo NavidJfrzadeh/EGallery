@@ -1,5 +1,5 @@
 ﻿using App.Infra.EfCore.Repositories;
-using App.Services.Contracts.ArtInterfaces;
+using App.Services.Contracts.Art;
 using Microsoft.Extensions.DependencyInjection;
 
 namespace App.Infra.EfCore;

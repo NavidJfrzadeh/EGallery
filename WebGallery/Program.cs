@@ -2,7 +2,6 @@ using App.Domain;
 using App.Infra.DataBase;
 using App.Infra.EfCore;
 using App.Services;
-using Microsoft.AspNetCore.Builder;
 
 var builder = WebApplication.CreateBuilder(args);
 

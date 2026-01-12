@@ -2,33 +2,46 @@
 @model WebGallery.Areas.Admin.Pages.UpdateProjectModel
 @{
     Layout = "_AdminLayout";
-    ViewData["Title"] = "Edit Project";
+    ViewData["Title"] = Model.artUpdateModel?.ProjectName;
 }
 
 <head>
     <link rel="stylesheet" href="~/lib/persian-datepicker/persian-datepicker.min.css">
+    <style>
+        .image-card.marked-for-delete {
+            opacity: 0.4;
+            border: 2px dashed #dc3545;
+        }
+    </style>
+
 </head>
 
 <form method="post" class="row g-3" enctype="multipart/form-data">
+    <input asp-for="@Model.artUpdateModel!.Id" type="hidden" />
     <div class="col-md-6">
         <label asp-for="@Model.artUpdateModel!.ProjectName" class="form-label"></label>
         <input asp-for="@Model.artUpdateModel!.ProjectName" class="form-control">
+        <span asp-validation-for="@Model.artUpdateModel!.ProjectName" class="text-danger"></span>
     </div>
     <div class="col-md-6">
         <label asp-for="@Model.artUpdateModel!.CityName" class="form-label"></label>
         <input asp-for="@Model.artUpdateModel!.CityName" class="form-control" placeholder="تهران،مشهد...">
+        <span asp-validation-for="@Model.artUpdateModel!.CityName" class="text-danger"></span>
     </div>
     <div class="col-md-3">
         <label asp-for="@Model.artUpdateModel!.CreatedAt" class="form-label"></label>
         <input asp-for="@Model.artUpdateModel!.CreatedAt"
                class="form-control persian-datepicker"
+               placeholder="yyyy/mm/dd"
                autocomplete="off" />
+        <span asp-validation-for="@Model.artUpdateModel!.CreatedAt" class="text-danger"></span>
     </div>
 
     <div class="col-md-3">
         <label asp-for="@Model.artUpdateModel!.FinishedAt" class="form-label"></label>
         <input asp-for="@Model.artUpdateModel!.FinishedAt"
                class="form-control persian-datepicker"
+               placeholder="yyyy/mm/dd"
                autocomplete="off" />
     </div>
 
@@ -36,80 +49,105 @@
     <div class="input-group">
         <span class="input-group-text">توضیحات</span>
         <textarea asp-for="@Model.artUpdateModel!.Description" class="form-control" aria-label="توضیحات"></textarea>
+        <span asp-validation-for="@Model.artUpdateModel!.Description" class="text-danger"></span>
     </div>
 
-    @if (!string.IsNullOrEmpty(Model.artUpdateModel!.MainImagePath))
-    {
-        <div class="mb-4">
-            <label class="form-label fw-bold">عکس اصلی</label>
 
-            <div class="card" style="width: 18rem;">
-                <img id="mainImgPreview"
-                     src="@Model.artUpdateModel.MainImagePath"
-                     class="card-img-top"
-                     style="object-fit:cover;height:200px" />
+    @{
+        if (!string.IsNullOrEmpty(Model.artUpdateModel?.MainImage?.ImagePath))
+        {
+            <div class="mb-4">
+                <label class="form-label fw-bold">عکس اصلی</label>
 
-                <div class="card-body">
-                    <input asp-for="@Model.artUpdateModel.MainImageFile"
-                           type="file"
-                           class="form-control"
-                           accept="image/*"
-                           onchange="previewMainImage(this)" />
+                <div class="card" style="width: 18rem;">
+                    <img id="mainImgPreview"
+                         src="@Model.artUpdateModel.MainImage.ImagePath"
+                         class="card-img-top"
+                         style="object-fit:cover;height:200px" />
 
-                    <small class="text-muted">
-                        تصویر اصلی
-                    </small>
+                    <div class="card-body">
+                        <input asp-for="@Model.artUpdateModel.MainImageFile"
+                               type="file"
+                               class="form-control"
+                               accept="image/*"
+                               onchange="previewMainImage(this)" />
+
+                        <small class="text-muted">
+                            تصویر اصلی
+                        </small>
+                    </div>
                 </div>
             </div>
-        </div>
+        }
+
+        else
+        {
+            <div class="col-4">
+                <label asp-for="@Model.artUpdateModel.MainImageFile" class="form-label">آپلود عکس اصلی</label>
+                <input asp-for="@Model.artUpdateModel.MainImageFile" type="file" class="form-control" />
+                <span asp-validation-for="@Model.artUpdateModel.MainImageFile" class="text-danger"></span>
+            </div>
+        }
     }
 
 
-    @if (Model.artUpdateModel.ImagesPaths.Any())
+    @if (Model.artUpdateModel?.Images?.Any() == true)
     {
         <div class="mb-4">
             <label class="form-label fw-bold">گالری تصاویر</label>
 
-            <div class="row row-cols-1 row-cols-md-4 g-3">
-                @for (int i = 0; i < Model.artUpdateModel.ImagesPaths.Count; i++)
+            <div class="row row-cols-1 row-cols-md-4 g-3" id="gallery">
+                @for (int i = 0; i < Model.artUpdateModel.Images.Count; i++)
                 {
+                    var img = Model.artUpdateModel.Images[i];
+
                     <div class="col">
-                        <div class="card h-100">
+                        <div class="card h-100 image-card"
+                             data-id="@img.Id">
+
                             <img id="preview-@i"
-                                 src="@Model.artUpdateModel.ImagesPaths[i]"
+                                 src="@img.ImagePath"
                                  class="card-img-top"
                                  style="height:150px;object-fit:cover" />
 
-                            <div class="card-body p-2">
+                            <div class="card-body p-2 text-center">
+
+                                <!-- Replace -->
                                 <input type="file"
                                        name="ReplaceImages[@i]"
-                                       class="form-control form-control-sm mb-1"
+                                       class="form-control form-control-sm mb-2"
                                        accept="image/*"
                                        onchange="previewGalleryImage(this, @i)" />
 
-                                <button type="submit"
-                                        name="handler"
-                                        value="DeleteImage"
-                                        formaction="?index=@i"
-                                        class="btn btn-danger btn-sm w-100">
+                                <!-- Delete button -->
+                                <button type="button"
+                                        class="btn btn-sm btn-outline-danger w-100"
+                                        onclick="toggleDelete(this)">
                                     حذف
                                 </button>
+
                             </div>
                         </div>
                     </div>
                 }
             </div>
+
+            <!-- Hidden inputs will be injected here -->
+            <div id="deletedImagesContainer"></div>
         </div>
     }
+    <div class="col-4">
+        <label asp-for="@Model.artUpdateModel.ImagesFiles" class="form-label">عکس های گالری</label>
+        <input asp-for="@Model.artUpdateModel.ImagesFiles" type="file" multiple class="form-control" />
+    </div>
 
-
-
-    <div class="col-12">
+    <div class="col-12 text-end">
         <button type="submit" class="btn btn-primary">دخیره</button>
     </div>
 </form>
 
 @section Scripts {
+    <partial name="_ValidationScriptsPartial" />
     <script src="~/lib/persian-datepicker/persian-date.min.js"></script>
     <script src="~/lib/persian-datepicker/persian-datepicker.min.js"></script>
 
@@ -121,7 +159,7 @@
                 autoClose: true,
                 calendar: {
                     persian: {
-                        locale: 'fa'
+                        locale: 'en'
                     }
                 },
                 toolbox: {
@@ -160,6 +198,36 @@
         }
     </script>
 
+    <!--Deleting Images-->
+    <script>
+        function toggleDelete(button) {
+
+            const card = button.closest('.image-card');
+            const imageId = card.dataset.id;
+            const container = document.getElementById('deletedImagesContainer');
+
+            if (card.classList.contains('marked-for-delete')) {
+
+                // لغو حذف
+                card.classList.remove('marked-for-delete');
+                button.innerText = 'حذف';
+
+                const input = container.querySelector(`input[value="${imageId}"]`);
+                if (input) input.remove();
+
+            } else {
+
+                // انتخاب برای حذف
+                card.classList.add('marked-for-delete');
+                button.innerText = 'لغو حذف';
+
+                const input = document.createElement('input');
+                input.type = 'hidden';
+                input.name = 'artUpdateModel.DeletedImageIds';
+                input.value = imageId;
+
+                container.appendChild(input);
+            }
+        }
+    </script>
 }
-
-

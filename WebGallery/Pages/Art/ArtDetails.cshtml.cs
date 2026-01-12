@@ -1,5 +1,5 @@
 using App.Domain.Entities.ArtAgg.Dtos;
-using App.Services.Contracts.ArtInterfaces;
+using App.Services.Contracts.Art;
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.AspNetCore.Mvc.RazorPages;
 
@@ -30,13 +30,19 @@ public class ArtViewModel
     {
         Id = dto.Id;
         ProjectName = dto.ProjectName;
+        CityName = dto.CityName;
         Description = dto.Description;
-        MainImg = dto.MainImage;
-        ImageAddresses = dto.Images;
+        MainImage = dto.MainImage?.ImagePath;
+        Images = dto.Images;
+        CreatedAt = dto.PerFinishedAt;
+        FinishedAt = dto.PerFinishedAt;
     }
     public int Id { get; set; }
     public string ProjectName { get; set; }
+    public string CityName { get; set; }
     public string Description { get; set; }
-    public string MainImg { get; set; }
-    public List<string>? ImageAddresses { get; set; }
+    public string? MainImage { get; set; }
+    public List<(int Id, string ImagePath)> Images { get; set; } = new();
+    public string? CreatedAt { get; set; }
+    public string? FinishedAt { get; set; }
 }

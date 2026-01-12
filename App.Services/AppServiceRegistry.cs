@@ -1,4 +1,4 @@
-﻿using App.Services.Contracts.ArtInterfaces;
+﻿using App.Services.Contracts.Art;
 using App.Services.Services;
 using Microsoft.Extensions.DependencyInjection;
 

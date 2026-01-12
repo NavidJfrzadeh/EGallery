@@ -1,5 +1,7 @@
-﻿using App.Domain.Entities.ArtAgg.Dtos;
-using App.Services.Contracts.ArtInterfaces;
+﻿using App.Domain.Entities.ArtAgg;
+using App.Domain.Entities.ArtAgg.Dtos;
+using App.Services.Contracts.Art;
+using Framework;
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.AspNetCore.Mvc.RazorPages;
 using System.ComponentModel;
@@ -21,17 +23,46 @@ public class UpdateProjectModel(IArtService _artService) : PageModel
         }
 
         artUpdateModel = new ArtUpdateModel(result.Data!);
-        ViewData["Title"] = artUpdateModel.ProjectName;
         return Page();
     }
 
     public async Task<IActionResult> OnPost(CancellationToken cancellationToken)
     {
+        var artResult = await _artService.GetById(artUpdateModel?.Id ?? 0, cancellationToken);
+        if (!artResult.IsSuccess)
+        {
+            TempData["ErrorMessage"] = artResult.Message;
+            return RedirectToPage("Index");
+        }
+
         if (!ModelState.IsValid)
         {
+            artUpdateModel = new ArtUpdateModel(artResult.Data!);
             return Page();
         }
-        return Page();
+
+        var artDto = new ArtDto()
+        {
+            Id = artUpdateModel!.Id,
+            ProjectName = artUpdateModel.ProjectName,
+            Description = artUpdateModel.Description,
+            CityName = artUpdateModel.CityName,
+            PerCreatedAt = artUpdateModel.CreatedAt,
+            PerFinishedAt = artUpdateModel.FinishedAt,
+            Images = artUpdateModel.Images,
+            DeleteIds = artUpdateModel.DeletedImageIds
+        };
+
+        string mainImagePath = string.Empty;
+        if (artUpdateModel.MainImageFile is not null)
+        {
+            FileService.DeleteFile(artResult.Data!.MainImage?.ImagePath);
+            mainImagePath = await FileService.SaveFileAsync(artUpdateModel.MainImageFile);
+            artDto.MainImage = new ArtImage(true, mainImagePath);
+        }
+
+        var ResultUpdate = await _artService.UpdateProject(artDto);
+        return RedirectToPage("Projects");
     }
 
     public class ArtUpdateModel
@@ -41,11 +72,12 @@ public class UpdateProjectModel(IArtService _artService) : PageModel
             Id = dto.Id;
             ProjectName = dto.ProjectName;
             Description = dto.Description;
-            MainImagePath = dto.MainImage;
-            ImagesPaths = dto.Images!;
+            MainImage = dto.MainImage;
+            Images = dto.Images!;
             CityName = dto.CityName;
             CreatedAt = dto.PerCreatedAt;
             FinishedAt = dto.PerFinishedAt;
+            DeletedImageIds = dto.DeleteIds;
         }
         public ArtUpdateModel()
         {
@@ -64,16 +96,17 @@ public class UpdateProjectModel(IArtService _artService) : PageModel
         [Required(ErrorMessage = "نام شهر را وارد کنید")]
         [MaxLength(100, ErrorMessage = "تعداد حرف ها بیش از حد مجاز شد!")]
         public string CityName { get; set; }
-        public string? MainImagePath { get; set; }
-        public List<string> ImagesPaths { get; set; } = new();
+        public ArtImage? MainImage { get; set; }
+        public List<(int Id, string ImagePath)> Images { get; set; } = new();
+        public List<int> DeletedImageIds { get; set; } = new();
         [DisplayName("عکس اصلی")]
         public IFormFile? MainImageFile { get; set; }
         public List<IFormFile>? ImagesFiles { get; set; }
         [DisplayName("تاریخ شروع کار")]
+        [Required(ErrorMessage = "تاریخ شروع را وارد کنید")]
+        [RegularExpression(@"^\d{4}/(0[1-9]|1[0-2])/(0[1-9]|[12]\d|3[01])$", ErrorMessage = "فرمت تاریخ باید yyyy/mm/dd باشد")]
         public string CreatedAt { get; set; }
         [DisplayName("تاریخ اتمام کار")]
-        [Required(ErrorMessage = "تاریخ پایان کار کار را وارد کنید")]
-        [RegularExpression(@"^\d{4}/(0[1-9]|1[0-2])/(0[1-9]|[12]\d|3[01])$", ErrorMessage = "فرمت تاریخ باید به صورت yyyy/mm/dd باشد")]
-        public string FinishedAt { get; set; }
+        public string? FinishedAt { get; set; }
     }
 }

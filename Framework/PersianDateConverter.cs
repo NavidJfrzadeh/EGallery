@@ -12,4 +12,9 @@ public static class PersianDateConverter
         int day = pc.GetDayOfMonth(date.ToDateTime(TimeOnly.MinValue));
         return $"{year:0000}/{month:00}/{day:00}";
     }
+    public static DateOnly ConvertToGregorian(this string persianDate)
+    {
+        DateOnly dt = DateOnly.Parse(persianDate, new CultureInfo("fa-IR"));
+        return dt;
+    }
 }

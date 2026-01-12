@@ -1,6 +1,6 @@
 ﻿using App.Domain.Entities._0.Common;
 using App.Domain.Entities.ArtAgg.Dtos;
-using App.Services.Contracts.ArtInterfaces;
+using App.Services.Contracts.Art;
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.AspNetCore.Mvc.RazorPages;
 

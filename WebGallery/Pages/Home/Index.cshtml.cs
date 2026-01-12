@@ -1,5 +1,5 @@
 using App.Domain.Entities.ArtAgg;
-using App.Services.Contracts.ArtInterfaces;
+using App.Services.Contracts.Art;
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.AspNetCore.Mvc.RazorPages;
 

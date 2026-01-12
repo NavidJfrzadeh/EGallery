@@ -1,7 +1,7 @@
 ﻿using App.Domain.Entities._0.Common;
 using App.Domain.Entities.ArtAgg;
 using App.Domain.Entities.ArtAgg.Dtos;
-using App.Services.Contracts.ArtInterfaces;
+using App.Services.Contracts.Art;
 using Framework;
 
 namespace App.Services.Services;
@@ -51,4 +51,49 @@ public class ArtService(IArtRepository _artRepo) : IArtService
         return await _artRepo.GetRecentImage(cancellationToken);
     }
 
+    public async Task<Result<bool>> CreateProject(ArtCreateDto createDto)
+    {
+        createDto.CreatedAt = createDto.PerCreatedAt.ConvertToGregorian();
+        if (!string.IsNullOrWhiteSpace(createDto.PerFinishedAt))
+            createDto.FinishedAt = createDto.PerFinishedAt.ConvertToGregorian();
+
+        if (!string.IsNullOrWhiteSpace(createDto.MainImagePath))
+        {
+            var mainImage = new ArtImage(true, createDto.MainImagePath);
+            createDto.Images.Add(mainImage);
+        }
+
+        if (createDto.ImagesPath.Any())
+            foreach (var path in createDto.ImagesPath)
+            {
+                var image = new ArtImage(false, path);
+                createDto.Images.Add(image);
+            }
+
+        var isCreated = await _artRepo.CreateProject(createDto);
+        if (!isCreated)
+            return Result<bool>.Failure("مشکلی در ایجاد پروژه به وجود آمد", false);
+
+        return Result<bool>.Success("با موفقیت ساخته شد", true);
+    }
+
+    public async Task<Result<bool>> UpdateProject(ArtDto artDto)
+    {
+        artDto.CreatedAt = artDto.PerCreatedAt.ConvertToGregorian();
+        if (!string.IsNullOrWhiteSpace(artDto.PerFinishedAt))
+            artDto.FinishedAt = artDto.PerFinishedAt.ConvertToGregorian();
+
+        var isEdited = await _artRepo.UpdateProject(artDto);
+
+        if (!isEdited)
+            return Result<bool>.Failure("مشکلی در ویرایش به وجود آمد", false);
+
+        if (artDto.DeleteIds.Any())
+        {
+            var imagesToDelete = artDto.Images.Where(i => artDto.DeleteIds.Any(d => d == i.Id)).ToList();
+            FileService.DeleteManyFiles(imagesToDelete.Select(i => i.ImagePath).ToList());
+        }
+
+        return Result<bool>.Success("با موفقیت بروز شد", true);
+    }
 }

@@ -3,8 +3,9 @@ using App.Domain.Entities._0.Common;
 using App.Domain.Entities.ArtAgg;
 using App.Domain.Entities.ArtAgg.Dtos;
 using App.Infra.DataBase;
-using App.Services.Contracts.ArtInterfaces;
+using App.Services.Contracts.Art;
 using Microsoft.EntityFrameworkCore;
+using System.Linq;
 
 namespace App.Infra.EfCore.Repositories;
 
@@ -18,8 +19,8 @@ public class ArtRepository(AppDbContext _context, SiteSettings _siteSettings) : 
                 Id = a.Id,
                 ProjectName = a.ProjectName,
                 Description = a.Description,
-                Images = a.Images.Where(ai => !ai.IsMain).Select(ai => ai.ImagePath).ToList(),
-                MainImage = a.Images.First(ai => ai.IsMain).ImagePath,
+                MainImage = a.Images.First(ai => ai.IsMain),
+                Images = a.Images.Where(ai => !ai.IsMain).Select(ai => ValueTuple.Create(EF.Property<int>(ai, "Id"), ai.ImagePath)).ToList(),
                 CreatedAt = a.CreatedAt,
                 FinishedAt = a.FinishedAt,
                 CityName = a.CityName
@@ -82,5 +83,53 @@ public class ArtRepository(AppDbContext _context, SiteSettings _siteSettings) : 
             PageNumber = pageNumber,
             TotalPages = (int)Math.Ceiling(totalArts / (double)_siteSettings.PageSize)
         };
+    }
+
+    public async Task<bool> CreateProject(ArtCreateDto createDto)
+    {
+        var newProject = new Art()
+        {
+            ProjectName = createDto.ProjectName,
+            CityName = createDto.CityName,
+            Description = createDto.Description,
+            CreatedAt = createDto.CreatedAt,
+            FinishedAt = createDto.FinishedAt
+        };
+        newProject.SetImages(createDto.Images);
+
+        return await _context.SaveChangesAsync() > 0;
+    }
+
+    public async Task<bool> UpdateProject(ArtDto artDto)
+    {
+        var art = await _context.Arts.FirstOrDefaultAsync(a => a.Id == artDto.Id);
+
+        if (art == null)
+            return false;
+
+        if (artDto.MainImage is not null)
+        {
+            art.Images.RemoveAll(a => a.IsMain);
+            art.Images.Add(artDto.MainImage);
+        }
+        //if (artDto.DeleteIds.Any())
+        //{
+        //    var artImageIds = art.Images.Select(ai => EF.Property<int>(ai, "Id")).ToList();
+        //    var images = art.Images.Select(ai => new ArtImage()
+        //    {
+        //        Id= EF.Property<int>(ai, "Id"),
+        //        ImagePath
+        //    });
+
+        //    art.Images.RemoveAll(artImageIds.Any(artDto.DeleteIds));
+        //}
+
+        art.ProjectName = artDto.ProjectName;
+        art.Description = artDto.Description;
+        art.CityName = artDto.CityName;
+        art.CreatedAt = artDto.CreatedAt;
+        art.FinishedAt = artDto.FinishedAt;
+        //art.Images.RemoveAll(a => artDto.DeleteIds.Contains(EF.Property<int>(a, "Id")));
+        return await _context.SaveChangesAsync() > 0;
     }
 }
