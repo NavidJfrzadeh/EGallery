@@ -1,13 +1,4 @@
-﻿.content-holder.scale-bg2 {
-    background-image: url('/Arts/bg/ArtBG.jpg');
-    background-position: center center;
-    background-repeat: no-repeat;
-    background-size: cover;
-    background-attachment: fixed;
-}
-
-
-/*Search Section*/
+﻿/*Search Section*/
 .search-box {
     position: relative;
     width: 100%;
