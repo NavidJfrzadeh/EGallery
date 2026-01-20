@@ -88,16 +88,20 @@ public class ArtService(IArtRepository _artRepo) : IArtService
         if (!string.IsNullOrWhiteSpace(artDto.PerFinishedAt))
             artDto.FinishedAt = artDto.PerFinishedAt.ConvertToGregorian();
 
+        if (!string.IsNullOrWhiteSpace(artDto.MainImagePath))
+            artDto.NewImages.Add(new ArtImage(true, artDto.MainImagePath));
+
+        if (artDto.NewImagePaths.Any())
+            foreach (var path in artDto.NewImagePaths)
+                artDto.NewImages.Add(new ArtImage(false, path));
+
         var isEdited = await _artRepo.UpdateProject(artDto);
 
         if (!isEdited)
             return Result<bool>.Failure("مشکلی در ویرایش به وجود آمد", false);
 
-        if (artDto.DeleteIds.Any())
-        {
-            var imagesToDelete = artDto.Images.Where(i => artDto.DeleteIds.Any(d => d == i.Id)).ToList();
-            FileService.DeleteManyFiles(imagesToDelete.Select(i => i.ImagePath).ToList());
-        }
+        if (artDto.DeleteImagePaths.Any())
+            FileService.DeleteManyFiles(artDto.DeleteImagePaths);
 
         return Result<bool>.Success("با موفقیت بروز شد", true);
     }

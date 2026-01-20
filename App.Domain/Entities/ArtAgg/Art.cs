@@ -24,4 +24,10 @@ public class Art
     {
         Images.AddRange(images);
     }
+
+    public void RemoveImages(List<string> paths)
+    {
+        var correctPaths = paths.Select(p => string.Format("/Arts/{0}", Path.GetFileName(p))).ToList();
+        Images.RemoveAll(i => correctPaths.Contains(i.ImagePath));
+    }
 }

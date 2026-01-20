@@ -5,7 +5,6 @@ using App.Domain.Entities.ArtAgg.Dtos;
 using App.Infra.DataBase;
 using App.Services.Contracts.Art;
 using Microsoft.EntityFrameworkCore;
-using System.Linq;
 
 namespace App.Infra.EfCore.Repositories;
 
@@ -19,8 +18,8 @@ public class ArtRepository(AppDbContext _context, SiteSettings _siteSettings) : 
                 Id = a.Id,
                 ProjectName = a.ProjectName,
                 Description = a.Description,
-                MainImage = a.Images.First(ai => ai.IsMain),
-                Images = a.Images.Where(ai => !ai.IsMain).Select(ai => ValueTuple.Create(EF.Property<int>(ai, "Id"), ai.ImagePath)).ToList(),
+                MainImagePath = a.Images.First(ai => ai.IsMain).ImagePath,
+                ImagePaths = a.Images.Where(ai => !ai.IsMain).Select(i => i.ImagePath).ToList(),
                 CreatedAt = a.CreatedAt,
                 FinishedAt = a.FinishedAt,
                 CityName = a.CityName
@@ -95,7 +94,8 @@ public class ArtRepository(AppDbContext _context, SiteSettings _siteSettings) : 
             CreatedAt = createDto.CreatedAt,
             FinishedAt = createDto.FinishedAt
         };
-        newProject.SetImages(createDto.Images);
+        newProject.Images.AddRange(createDto.Images);
+        //newProject.SetImages(createDto.Images);
 
         await _context.Arts.AddAsync(newProject);
         return await _context.SaveChangesAsync() > 0;
@@ -108,29 +108,21 @@ public class ArtRepository(AppDbContext _context, SiteSettings _siteSettings) : 
         if (art == null)
             return false;
 
-        if (artDto.MainImage is not null)
-        {
-            art.Images.RemoveAll(a => a.IsMain);
-            art.Images.Add(artDto.MainImage);
-        }
-        //if (artDto.DeleteIds.Any())
-        //{
-        //    var artImageIds = art.Images.Select(ai => EF.Property<int>(ai, "Id")).ToList();
-        //    var images = art.Images.Select(ai => new ArtImage()
-        //    {
-        //        Id= EF.Property<int>(ai, "Id"),
-        //        ImagePath
-        //    });
+        if (!string.IsNullOrWhiteSpace(artDto.DeleteMainImagePath))
+            artDto.DeleteImagePaths.Add(artDto.DeleteMainImagePath);
 
-        //    art.Images.RemoveAll(artImageIds.Any(artDto.DeleteIds));
-        //}
+        if (artDto.DeleteImagePaths.Any())
+            art.RemoveImages(artDto.DeleteImagePaths);
+
+        if (artDto.NewImages.Any())
+            art.Images.AddRange(artDto.NewImages);
 
         art.ProjectName = artDto.ProjectName;
         art.Description = artDto.Description;
         art.CityName = artDto.CityName;
         art.CreatedAt = artDto.CreatedAt;
         art.FinishedAt = artDto.FinishedAt;
-        //art.Images.RemoveAll(a => artDto.DeleteIds.Contains(EF.Property<int>(a, "Id")));
+
         return await _context.SaveChangesAsync() > 0;
     }
 }

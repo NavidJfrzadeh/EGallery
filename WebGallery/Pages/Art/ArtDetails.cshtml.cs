@@ -32,8 +32,8 @@ public class ArtViewModel
         ProjectName = dto.ProjectName;
         CityName = dto.CityName;
         Description = dto.Description;
-        MainImage = dto.MainImage?.ImagePath;
-        Images = dto.Images;
+        MainImagePath = dto.MainImagePath;
+        ImagePaths = dto.ImagePaths;
         CreatedAt = dto.PerFinishedAt;
         FinishedAt = dto.PerFinishedAt;
     }
@@ -41,8 +41,8 @@ public class ArtViewModel
     public string ProjectName { get; set; }
     public string CityName { get; set; }
     public string Description { get; set; }
-    public string? MainImage { get; set; }
-    public List<(int Id, string ImagePath)> Images { get; set; } = new();
+    public string? MainImagePath { get; set; }
+    public List<string> ImagePaths { get; set; } = new();
     public string? CreatedAt { get; set; }
     public string? FinishedAt { get; set; }
 }

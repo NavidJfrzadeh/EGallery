@@ -54,14 +54,14 @@
 
 
     @{
-        if (!string.IsNullOrEmpty(Model.artUpdateModel?.MainImage?.ImagePath))
+        if (!string.IsNullOrEmpty(Model.artUpdateModel?.MainImagePath))
         {
             <div class="mb-4">
                 <label class="form-label fw-bold">عکس اصلی</label>
 
                 <div class="card" style="width: 18rem;">
                     <img id="mainImgPreview"
-                         src="@Model.artUpdateModel.MainImage.ImagePath"
+                         src="@Model.artUpdateModel?.MainImagePath"
                          class="card-img-top"
                          style="object-fit:cover;height:200px" />
 
@@ -91,22 +91,21 @@
     }
 
 
-    @if (Model.artUpdateModel?.Images?.Any() == true)
+    @if (Model.artUpdateModel?.ImagePaths.Any() == true)
     {
         <div class="mb-4">
             <label class="form-label fw-bold">گالری تصاویر</label>
 
             <div class="row row-cols-1 row-cols-md-4 g-3" id="gallery">
-                @for (int i = 0; i < Model.artUpdateModel.Images.Count; i++)
+                @for (int i = 0; i < Model.artUpdateModel.ImagePaths.Count; i++)
                 {
-                    var img = Model.artUpdateModel.Images[i];
+                    var img = Model.artUpdateModel.ImagePaths[i];
 
                     <div class="col">
-                        <div class="card h-100 image-card"
-                             data-id="@img.Id">
+                        <div class="card h-100 image-card" data-path="@System.IO.Path.GetFileName(img)">
 
                             <img id="preview-@i"
-                                 src="@img.ImagePath"
+                                 src="@img"
                                  class="card-img-top"
                                  style="height:150px;object-fit:cover" />
 
@@ -203,7 +202,7 @@
         function toggleDelete(button) {
 
             const card = button.closest('.image-card');
-            const imageId = card.dataset.id;
+            const imagePath = card.dataset.path;
             const container = document.getElementById('deletedImagesContainer');
 
             if (card.classList.contains('marked-for-delete')) {
@@ -212,7 +211,7 @@
                 card.classList.remove('marked-for-delete');
                 button.innerText = 'حذف';
 
-                const input = container.querySelector(`input[value="${imageId}"]`);
+                const input = container.querySelector(`input[value="${CSS.escape(imagePath)}"]`);
                 if (input) input.remove();
 
             } else {
@@ -223,8 +222,8 @@
 
                 const input = document.createElement('input');
                 input.type = 'hidden';
-                input.name = 'artUpdateModel.DeletedImageIds';
-                input.value = imageId;
+                input.name = 'artUpdateModel.DeleteImagePaths';
+                input.value = imagePath;
 
                 container.appendChild(input);
             }

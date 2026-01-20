@@ -49,17 +49,17 @@ public class UpdateProjectModel(IArtService _artService) : PageModel
             CityName = artUpdateModel.CityName,
             PerCreatedAt = artUpdateModel.CreatedAt,
             PerFinishedAt = artUpdateModel.FinishedAt,
-            Images = artUpdateModel.Images,
-            DeleteIds = artUpdateModel.DeletedImageIds
+            DeleteImagePaths = artUpdateModel.DeleteImagePaths,
         };
 
-        string mainImagePath = string.Empty;
         if (artUpdateModel.MainImageFile is not null)
         {
-            FileService.DeleteFile(artResult.Data!.MainImage?.ImagePath);
-            mainImagePath = await FileService.SaveFileAsync(artUpdateModel.MainImageFile);
-            artDto.MainImage = new ArtImage(true, mainImagePath);
+            artDto.DeleteMainImagePath = artResult.Data!.MainImagePath;
+            artDto.MainImagePath = await FileService.SaveFileAsync(artUpdateModel.MainImageFile);
         }
+
+        if (artUpdateModel.ImagesFiles is not null)
+            artDto.NewImagePaths = await FileService.SaveManyFiles(artUpdateModel.ImagesFiles);
 
         var ResultUpdate = await _artService.UpdateProject(artDto);
         TempData["Message"] = ResultUpdate.Message;
@@ -73,12 +73,11 @@ public class UpdateProjectModel(IArtService _artService) : PageModel
             Id = dto.Id;
             ProjectName = dto.ProjectName;
             Description = dto.Description;
-            MainImage = dto.MainImage;
-            Images = dto.Images!;
+            MainImagePath = dto.MainImagePath;
+            ImagePaths = dto.ImagePaths;
             CityName = dto.CityName;
             CreatedAt = dto.PerCreatedAt;
             FinishedAt = dto.PerFinishedAt;
-            DeletedImageIds = dto.DeleteIds;
         }
         public ArtUpdateModel()
         {
@@ -97,9 +96,9 @@ public class UpdateProjectModel(IArtService _artService) : PageModel
         [Required(ErrorMessage = "نام شهر را وارد کنید")]
         [MaxLength(100, ErrorMessage = "تعداد حرف ها بیش از حد مجاز شد!")]
         public string CityName { get; set; }
-        public ArtImage? MainImage { get; set; }
-        public List<(int Id, string ImagePath)> Images { get; set; } = new();
-        public List<int> DeletedImageIds { get; set; } = new();
+        public string? MainImagePath { get; set; }
+        public List<string> ImagePaths { get; set; } = new();
+        public List<string> DeleteImagePaths { get; set; } = new();
         [DisplayName("عکس اصلی")]
         public IFormFile? MainImageFile { get; set; }
         public List<IFormFile>? ImagesFiles { get; set; }

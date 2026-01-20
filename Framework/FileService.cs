@@ -60,7 +60,8 @@ public static class FileService
         if (string.IsNullOrWhiteSpace(filePath))
             return false;
 
-        var root = Path.Combine(Directory.GetCurrentDirectory(), "wwwroot");
+        filePath = Path.GetFileName(filePath);
+        var root = Path.Combine(Directory.GetCurrentDirectory(), "wwwroot", "Arts");
         var fullPath = Path.GetFullPath(Path.Combine(root, filePath.TrimStart('/', '\\')));
 
         if (!fullPath.StartsWith(root))
@@ -87,7 +88,5 @@ public static class FileService
         }
 
         return deletedFiles;
-
     }
-
 }

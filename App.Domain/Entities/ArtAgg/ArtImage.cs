@@ -12,4 +12,16 @@ public class ArtImage
         ImagePath = imagePath;
         IsMain = isMain;
     }
+
+    public override bool Equals(object? obj)
+    {
+        return obj is ArtImage other &&
+               ImagePath == other.ImagePath &&
+               IsMain == other.IsMain;
+    }
+
+    public override int GetHashCode()
+    {
+        return HashCode.Combine(ImagePath, IsMain);
+    }
 }

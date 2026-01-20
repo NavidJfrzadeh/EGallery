@@ -54,13 +54,18 @@ namespace App.Infra.DataBase.Migrations
                     b.ToTable("Admins");
                 });
 
-            modelBuilder.Entity("App.Domain.Entities.Art", b =>
+            modelBuilder.Entity("App.Domain.Entities.ArtAgg.Art", b =>
                 {
                     b.Property<int>("Id")
                         .ValueGeneratedOnAdd()
                         .HasColumnType("int");
 
                     SqlServerPropertyBuilderExtensions.UseIdentityColumn(b.Property<int>("Id"));
+
+                    b.Property<string>("CityName")
+                        .IsRequired()
+                        .HasMaxLength(200)
+                        .HasColumnType("nvarchar(200)");
 
                     b.Property<DateOnly>("CreatedAt")
                         .HasColumnType("date");
@@ -75,8 +80,8 @@ namespace App.Infra.DataBase.Migrations
 
                     b.Property<string>("ProjectName")
                         .IsRequired()
-                        .HasMaxLength(300)
-                        .HasColumnType("nvarchar(300)");
+                        .HasMaxLength(200)
+                        .HasColumnType("nvarchar(200)");
 
                     b.HasKey("Id");
 
@@ -86,6 +91,7 @@ namespace App.Infra.DataBase.Migrations
                         new
                         {
                             Id = 1,
+                            CityName = "تهران",
                             CreatedAt = new DateOnly(2025, 12, 17),
                             Description = "لورم ایپسوم متن ساختگی با تولید سادگی نامفهوم از صنعت چاپ و با استفاده از طراحان گرافیک است.",
                             FinishedAt = new DateOnly(2025, 12, 17),
@@ -94,6 +100,7 @@ namespace App.Infra.DataBase.Migrations
                         new
                         {
                             Id = 2,
+                            CityName = "تهران",
                             CreatedAt = new DateOnly(2025, 12, 17),
                             Description = "لورم ایپسوم متن ساختگی با تولید سادگی نامفهوم از صنعت چاپ و با استفاده از طراحان گرافیک است.",
                             FinishedAt = new DateOnly(2025, 12, 17),
@@ -102,6 +109,7 @@ namespace App.Infra.DataBase.Migrations
                         new
                         {
                             Id = 3,
+                            CityName = "تهران",
                             CreatedAt = new DateOnly(2025, 12, 17),
                             Description = "لورم ایپسوم متن ساختگی با تولید سادگی نامفهوم از صنعت چاپ و با استفاده از طراحان گرافیک است.",
                             FinishedAt = new DateOnly(2025, 12, 17),
@@ -109,9 +117,40 @@ namespace App.Infra.DataBase.Migrations
                         });
                 });
 
-            modelBuilder.Entity("App.Domain.Entities.Art", b =>
+            modelBuilder.Entity("App.Domain.Entities.MessageAgg.MessageEntity", b =>
                 {
-                    b.OwnsMany("App.Domain.Entities.ArtImage", "Images", b1 =>
+                    b.Property<int>("Id")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("int");
+
+                    SqlServerPropertyBuilderExtensions.UseIdentityColumn(b.Property<int>("Id"));
+
+                    b.Property<string>("Comment")
+                        .IsRequired()
+                        .HasMaxLength(4000)
+                        .HasColumnType("nvarchar(4000)");
+
+                    b.Property<DateTime>("CreatedAt")
+                        .HasColumnType("datetime2");
+
+                    b.Property<string>("Email")
+                        .IsRequired()
+                        .HasMaxLength(100)
+                        .HasColumnType("nvarchar(100)");
+
+                    b.Property<string>("Name")
+                        .IsRequired()
+                        .HasMaxLength(100)
+                        .HasColumnType("nvarchar(100)");
+
+                    b.HasKey("Id");
+
+                    b.ToTable("Messages");
+                });
+
+            modelBuilder.Entity("App.Domain.Entities.ArtAgg.Art", b =>
+                {
+                    b.OwnsMany("App.Domain.Entities.ArtAgg.ArtImage", "Images", b1 =>
                         {
                             b1.Property<int>("Id")
                                 .ValueGeneratedOnAdd()
@@ -146,56 +185,56 @@ namespace App.Infra.DataBase.Migrations
                                 {
                                     Id = 1,
                                     ArtId = 1,
-                                    ImagePath = "Arts/Tree3.jpg",
+                                    ImagePath = "\\Arts\\Tree3.jpg",
                                     IsMain = true
                                 },
                                 new
                                 {
                                     Id = 2,
                                     ArtId = 1,
-                                    ImagePath = "Arts/Tree4.jpg",
+                                    ImagePath = "\\Arts\\Tree4.jpg",
                                     IsMain = false
                                 },
                                 new
                                 {
                                     Id = 3,
                                     ArtId = 1,
-                                    ImagePath = "Arts/Tree.jpg",
+                                    ImagePath = "\\Arts\\Tree.jpg",
                                     IsMain = false
                                 },
                                 new
                                 {
                                     Id = 4,
                                     ArtId = 1,
-                                    ImagePath = "Arts/Tree2.jpg",
+                                    ImagePath = "\\Arts\\Tree2.jpg",
                                     IsMain = false
                                 },
                                 new
                                 {
                                     Id = 5,
                                     ArtId = 2,
-                                    ImagePath = "Arts/Shir.JPG",
+                                    ImagePath = "\\Arts\\Shir.JPG",
                                     IsMain = true
                                 },
                                 new
                                 {
                                     Id = 6,
                                     ArtId = 2,
-                                    ImagePath = "Arts/Shir2.JPG",
+                                    ImagePath = "\\Arts\\Shir2.JPG",
                                     IsMain = false
                                 },
                                 new
                                 {
                                     Id = 7,
                                     ArtId = 3,
-                                    ImagePath = "Arts/Fiel.jpg",
+                                    ImagePath = "\\Arts\\Fiel.jpg",
                                     IsMain = true
                                 },
                                 new
                                 {
                                     Id = 8,
                                     ArtId = 3,
-                                    ImagePath = "Arts/Fiel2.jpg",
+                                    ImagePath = "\\Arts\\Fiel2.jpg",
                                     IsMain = false
                                 });
                         });
