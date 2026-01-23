@@ -37,7 +37,7 @@ public class CreateProjectModel(IArtService _artService) : PageModel
             createDto.ImagesPath = imagesPath;
         }
 
-        var result = await _artService.CreateProject(createDto);
+        var result = await _artService.Create(createDto);
         if (!result.IsSuccess)
         {
             TempData["Message"] = result.Message;

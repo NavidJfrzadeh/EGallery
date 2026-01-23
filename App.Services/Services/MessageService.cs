@@ -27,7 +27,7 @@ internal class MessageService(IMessageRepository _messageRepo) : IMessageService
     {
         var messages = await _messageRepo.GetRecent(cancellationToken);
         if (!messages.Any())
-            return Result<List<MessageEntity>>.Failure("موردی یافت نشد", new());
+            return Result<List<MessageEntity>>.Failure("موردی نیست", new());
         return Result<List<MessageEntity>>.Success(string.Empty, messages);
     }
 }

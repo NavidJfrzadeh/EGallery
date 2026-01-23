@@ -34,11 +34,11 @@ public class ArtService(IArtRepository _artRepo) : IArtService
 
         return Result<PageResult<ArtListDto>>.Success(string.Empty, pageResult);
     }
-    public async Task<Result<PageResult<ArtListDto>>> SearchArts(string text, int pageNumber, CancellationToken cancellationToken)
+    public async Task<Result<PageResult<ArtListDto>>> Search(string text, int pageNumber, CancellationToken cancellationToken)
     {
         if (pageNumber > 1000)
             pageNumber = 1;
-        var pageResult = await _artRepo.SearchArts(text, pageNumber, cancellationToken);
+        var pageResult = await _artRepo.Search(text, pageNumber, cancellationToken);
 
         if (!pageResult.Items.Any())
             return Result<PageResult<ArtListDto>>.Failure("موردی یافت نشد، کلمه‌ای دیگر را وارد کنید", pageResult);
@@ -51,7 +51,7 @@ public class ArtService(IArtRepository _artRepo) : IArtService
         return await _artRepo.GetRecentImage(cancellationToken);
     }
 
-    public async Task<Result<bool>> CreateProject(ArtCreateDto createDto)
+    public async Task<Result<bool>> Create(ArtCreateDto createDto)
     {
         createDto.CreatedAt = createDto.PerCreatedAt.ConvertToGregorian();
         if (!string.IsNullOrWhiteSpace(createDto.PerFinishedAt))
@@ -70,7 +70,7 @@ public class ArtService(IArtRepository _artRepo) : IArtService
                 createDto.Images.Add(image);
             }
 
-        var isCreated = await _artRepo.CreateProject(createDto);
+        var isCreated = await _artRepo.Create(createDto);
         if (!isCreated)
         {
 
@@ -82,7 +82,7 @@ public class ArtService(IArtRepository _artRepo) : IArtService
         return Result<bool>.Success("با موفقیت ساخته شد", true);
     }
 
-    public async Task<Result<bool>> UpdateProject(ArtDto artDto)
+    public async Task<Result<bool>> Update(ArtDto artDto)
     {
         artDto.CreatedAt = artDto.PerCreatedAt.ConvertToGregorian();
         if (!string.IsNullOrWhiteSpace(artDto.PerFinishedAt))
@@ -95,7 +95,7 @@ public class ArtService(IArtRepository _artRepo) : IArtService
             foreach (var path in artDto.NewImagePaths)
                 artDto.NewImages.Add(new ArtImage(false, path));
 
-        var isEdited = await _artRepo.UpdateProject(artDto);
+        var isEdited = await _artRepo.Update(artDto);
 
         if (!isEdited)
             return Result<bool>.Failure("مشکلی در ویرایش به وجود آمد", false);
@@ -104,5 +104,29 @@ public class ArtService(IArtRepository _artRepo) : IArtService
             FileService.DeleteManyFiles(artDto.DeleteImagePaths);
 
         return Result<bool>.Success("با موفقیت بروز شد", true);
+    }
+
+    public async Task<Result<bool>> Delete(int id, CancellationToken cancellationToken)
+    {
+        var art = await _artRepo.GetById(id, cancellationToken);
+        if (art == null)
+            return Result<bool>.Failure($"پیدا نشد{id}پروژه ای با آیدی", false);
+
+        var paths = art.ImagePaths;
+        paths.Add(art.MainImagePath ?? string.Empty);
+
+        var isDeleted = await _artRepo.Delete(id, cancellationToken);
+
+        if (isDeleted)
+        {
+            var countDeleted = FileService.DeleteManyFiles(paths);
+            if (countDeleted < paths.Count)
+            {
+                //Log: Some Images did not delete in hard disc
+            }
+            return Result<bool>.Success("پروژه با موفقیت پاک شد", true);
+        }
+
+        return Result<bool>.Failure("عملیات ناموفق بود!", false);
     }
 }

@@ -7,7 +7,7 @@
 
 @if (!string.IsNullOrEmpty(TempData["Message"] as string))
 {
-    <div class="container fs-3 col-3 pt-4">
+    <div class="container fs-4 col-3 pt-4">
         <div class="alert alert-warning" role="alert">
             @TempData["Message"]!.ToString()
         </div>

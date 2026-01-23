@@ -9,7 +9,8 @@ public interface IArtRepository
     Task<ArtDto> GetById(int id, CancellationToken cancellationToken);
     Task<PageResult<ArtListDto>> GetByPage(int pageNumber, CancellationToken cancellationToken);
     Task<List<ArtImage>> GetRecentImage(CancellationToken cancellationToken);
-    Task<PageResult<ArtListDto>> SearchArts(string text, int pageNumber, CancellationToken cancellationToken);
-    Task<bool> CreateProject(ArtCreateDto createDto);
-    Task<bool> UpdateProject(ArtDto artDto);
+    Task<PageResult<ArtListDto>> Search(string text, int pageNumber, CancellationToken cancellationToken);
+    Task<bool> Create(ArtCreateDto createDto);
+    Task<bool> Update(ArtDto artDto);
+    Task<bool> Delete(int id, CancellationToken cancellationToken);
 }

@@ -61,9 +61,16 @@ public class UpdateProjectModel(IArtService _artService) : PageModel
         if (artUpdateModel.ImagesFiles is not null)
             artDto.NewImagePaths = await FileService.SaveManyFiles(artUpdateModel.ImagesFiles);
 
-        var ResultUpdate = await _artService.UpdateProject(artDto);
+        var ResultUpdate = await _artService.Update(artDto);
         TempData["Message"] = ResultUpdate.Message;
         return RedirectToPage("Projects");
+    }
+
+    public async Task<IActionResult> OnPostDelete(int id, CancellationToken cancellationToken)
+    {
+        var result = await _artService.Delete(id, cancellationToken);
+        TempData["Message"] = result.Message;
+        return RedirectToPage("/Projects");
     }
 
     public class ArtUpdateModel

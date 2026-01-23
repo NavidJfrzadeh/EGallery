@@ -10,6 +10,10 @@ public class ArtConfigs : IEntityTypeConfiguration<Art>
     {
         builder.HasKey(a => a.Id);
 
+        builder.Property(a => a.CreatedAt)
+            .HasColumnType("date")
+            .HasDefaultValueSql("SYSDATETIME()");
+
         builder.HasData(
             new Art { Id = 1, ProjectName = "درخت مشهد", CityName = "تهران", Description = "لورم ایپسوم متن ساختگی با تولید سادگی نامفهوم از صنعت چاپ و با استفاده از طراحان گرافیک است.", CreatedAt = new DateOnly(2025, 12, 17), FinishedAt = new DateOnly(2025, 12, 17) },
             new Art { Id = 2, ProjectName = "شیر سفید", CityName = "تهران", Description = "لورم ایپسوم متن ساختگی با تولید سادگی نامفهوم از صنعت چاپ و با استفاده از طراحان گرافیک است.", CreatedAt = new DateOnly(2025, 12, 17), FinishedAt = new DateOnly(2025, 12, 17) },

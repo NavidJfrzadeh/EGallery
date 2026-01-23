@@ -15,7 +15,6 @@ public class AppDbContext : DbContext
         base.OnModelCreating(modelBuilder);
     }
 
-    public DbSet<Admin> Admins { get; set; }
     public DbSet<Art> Arts { get; set; }
     public DbSet<MessageEntity> Messages { get; set; }
 }

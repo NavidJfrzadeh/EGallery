@@ -60,7 +60,7 @@ public class ArtRepository(AppDbContext _context, SiteSettings _siteSettings) : 
         return images;
     }
 
-    public async Task<PageResult<ArtListDto>> SearchArts(string text, int pageNumber, CancellationToken cancellationToken)
+    public async Task<PageResult<ArtListDto>> Search(string text, int pageNumber, CancellationToken cancellationToken)
     {
         var query = _context.Arts.AsNoTracking()
             .Where(a => a.ProjectName.Contains(text));
@@ -84,7 +84,7 @@ public class ArtRepository(AppDbContext _context, SiteSettings _siteSettings) : 
         };
     }
 
-    public async Task<bool> CreateProject(ArtCreateDto createDto)
+    public async Task<bool> Create(ArtCreateDto createDto)
     {
         var newProject = new Art()
         {
@@ -101,7 +101,7 @@ public class ArtRepository(AppDbContext _context, SiteSettings _siteSettings) : 
         return await _context.SaveChangesAsync() > 0;
     }
 
-    public async Task<bool> UpdateProject(ArtDto artDto)
+    public async Task<bool> Update(ArtDto artDto)
     {
         var art = await _context.Arts.FirstOrDefaultAsync(a => a.Id == artDto.Id);
 
@@ -123,6 +123,14 @@ public class ArtRepository(AppDbContext _context, SiteSettings _siteSettings) : 
         art.CreatedAt = artDto.CreatedAt;
         art.FinishedAt = artDto.FinishedAt;
 
+        return await _context.SaveChangesAsync() > 0;
+    }
+
+    public async Task<bool> Delete(int id, CancellationToken cancellationToken)
+    {
+        var art = await _context.Arts.FirstOrDefaultAsync(a => a.Id == id, cancellationToken);
+        if (art == null) return false;
+        _context.Arts.Remove(art);
         return await _context.SaveChangesAsync() > 0;
     }
 }

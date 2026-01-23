@@ -30,7 +30,7 @@ public class ProjectsModel(IArtService _artService) : PageModel
             return Page();
         }
 
-        var result = await _artService.SearchArts(searchText, pageNumber, cancellationToken);
+        var result = await _artService.Search(searchText, pageNumber, cancellationToken);
 
         if (!result.IsSuccess)
         {

@@ -1,4 +1,5 @@
 using App.Domain;
+using App.Domain.Entities.AdminAgg;
 using App.Infra.DataBase;
 using App.Infra.EfCore;
 using App.Services;
@@ -10,10 +11,25 @@ var builder = WebApplication.CreateBuilder(args);
 builder.Services.AddRazorPages(options =>
 {
     options.Conventions.AddPageRoute("/Home/Index", "");
+    options.Conventions.AuthorizeAreaFolder("Admin","/");
 }).AddRazorRuntimeCompilation();
 
+//Cookie Base Auth
+builder.Services.AddAuthentication("AdminCookie")
+    .AddCookie("AdminCookie", options =>
+    {
+        options.LoginPath = "/Account/Login";
+        options.AccessDeniedPath = "/Account/AccessDenied";
+        options.ExpireTimeSpan = TimeSpan.FromDays(7);
+        options.SlidingExpiration = true;
+    });
 
-//Register AppSettings to SiteSettings
+builder.Services.AddAuthorization();
+
+//Map Admin to AdminUserOption.cs
+builder.Services.Configure<AdminUserOption>(builder.Configuration.GetSection("Admin"));
+
+//Register AppSettings to SiteSettings.cs
 var siteSettings = builder.Configuration.GetSection(nameof(SiteSettings)).Get<SiteSettings>();
 builder.Services.AddSingleton(siteSettings);
 
@@ -38,6 +54,8 @@ if (!app.Environment.IsDevelopment())
 app.UseHttpsRedirection();
 app.UseRouting();
 app.UseStatusCodePagesWithRedirects("/Home/NotFound");
+
+app.UseAuthentication();
 app.UseAuthorization();
 
 app.MapStaticAssets();

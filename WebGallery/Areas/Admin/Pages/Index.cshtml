@@ -5,15 +5,19 @@
     ViewData["Title"] = "صفحه اصلی";
 }
 
-@if (!string.IsNullOrEmpty(TempData["Message"] as string))
+<h2 class="mb-4">📩 پیام‌های دریافتی</h2>
+
+@foreach (var msg in Model.Messages)
 {
-    <div class="container fs-3 col-3 pt-4">
-        <div class="alert alert-warning" role="alert">
-            @TempData["Message"]!.ToString()
+    <div class="card mb-3 shadow-sm col-7">
+        <div class="card-header d-flex justify-content-between">
+            <strong>@msg.Name</strong>
+            <span class="text-muted">@msg.CreatedAt.ToString("yyyy/MM/dd HH:mm")</span>
+        </div>
+        <div class="card-body">
+            <p class="mb-1"><strong>ایمیل:</strong> @msg.Email</p>
+            <hr />
+            <p style="white-space: pre-wrap">@msg.Comment</p>
         </div>
     </div>
 }
-<h2>پیام ها</h2>
-<table>
-    <thead></thead>
-</table>

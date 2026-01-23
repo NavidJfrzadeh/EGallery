@@ -11,12 +11,12 @@ public class IndexModel(IMessageService _messageService) : PageModel
     public List<MessageEntity> Messages { get; set; } = new();
     public async Task OnGet(CancellationToken cancellationToken)
     {
-        //var result = await _messageService.GetRecent(cancellationToken);
-        //if (!result.IsSuccess)
-        //{
-        //    TempData["Message"] = result.Message;
-        //    Page();
-        //}
-        //Messages = result.Data!;
+        var result = await _messageService.GetRecent(cancellationToken);
+        if (!result.IsSuccess)
+        {
+            TempData["Message"] = result.Message;
+            return;
+        }
+        Messages = result.Data!;
     }
 }
