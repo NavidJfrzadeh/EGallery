@@ -23,7 +23,6 @@ public class ProjectsModel(IArtService _artService) : PageModel
 
     public async Task<IActionResult> OnPostSearch(string searchText, int pageNumber = 1, CancellationToken cancellationToken = default)
     {
-        //pagination must be fixed
         if (string.IsNullOrEmpty(searchText))
         {
             TempData["ErrorMessage"] = "کلمه ای برای جست و جو وارد کنید";

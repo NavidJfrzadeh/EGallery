@@ -6,7 +6,7 @@ using Framework;
 
 namespace App.Services.Services;
 
-public class ArtService(IArtRepository _artRepo) : IArtService
+public class ArtService(IArtRepository _artRepo,ILogger<ArtService> log) : IArtService
 {
     public async Task<Result<ArtDto>> GetById(int id = 0, CancellationToken cancellationToken = default)
     {
@@ -122,7 +122,7 @@ public class ArtService(IArtRepository _artRepo) : IArtService
             var countDeleted = FileService.DeleteManyFiles(paths);
             if (countDeleted < paths.Count)
             {
-                //Log: Some Images did not delete in hard disc
+                //log for artImages
             }
             return Result<bool>.Success("پروژه با موفقیت پاک شد", true);
         }
