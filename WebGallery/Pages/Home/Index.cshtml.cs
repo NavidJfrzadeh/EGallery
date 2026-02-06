@@ -5,7 +5,7 @@ using Microsoft.AspNetCore.Mvc.RazorPages;
 
 namespace WebGallery.Pages.Home
 {
-    public class IndexModel(IArtService _artService) : PageModel
+    public class IndexModel(IArtService _artService,ILogger<IndexModel> loger) : PageModel
     {
         [BindProperty]
         public List<ArtImage> artImages { get; set; }

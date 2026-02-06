@@ -3,6 +3,7 @@ using App.Domain.Entities.AdminAgg;
 using App.Infra.DataBase;
 using App.Infra.EfCore;
 using App.Services;
+using Serilog;
 using WebGallery.Middleware;
 
 var builder = WebApplication.CreateBuilder(args);
@@ -11,8 +12,19 @@ var builder = WebApplication.CreateBuilder(args);
 builder.Services.AddRazorPages(options =>
 {
     options.Conventions.AddPageRoute("/Home/Index", "");
-    options.Conventions.AuthorizeAreaFolder("Admin","/");
+    options.Conventions.AuthorizeAreaFolder("Admin", "/");
 }).AddRazorRuntimeCompilation();
+
+//Serilog Configs
+builder.Logging.ClearProviders();
+Log.Logger = new LoggerConfiguration()
+            .MinimumLevel.Warning()
+            .WriteTo.File(
+                Path.Combine(Directory.GetCurrentDirectory(), "logs", "EGallery.txt"),
+                rollingInterval: RollingInterval.Infinite)
+            .CreateLogger();
+
+builder.Host.UseSerilog();
 
 //Cookie Base Auth
 builder.Services.AddAuthentication("AdminCookie")

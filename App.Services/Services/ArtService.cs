@@ -3,10 +3,11 @@ using App.Domain.Entities.ArtAgg;
 using App.Domain.Entities.ArtAgg.Dtos;
 using App.Services.Contracts.Art;
 using Framework;
+using Microsoft.Extensions.Logging;
 
 namespace App.Services.Services;
 
-public class ArtService(IArtRepository _artRepo,ILogger<ArtService> log) : IArtService
+public class ArtService(IArtRepository _artRepo, ILogger<ArtService> _logger) : IArtService
 {
     public async Task<Result<ArtDto>> GetById(int id = 0, CancellationToken cancellationToken = default)
     {
@@ -122,7 +123,10 @@ public class ArtService(IArtRepository _artRepo,ILogger<ArtService> log) : IArtS
             var countDeleted = FileService.DeleteManyFiles(paths);
             if (countDeleted < paths.Count)
             {
-                //log for artImages
+                foreach (var path in paths)
+                {
+                    _logger.LogWarning($"this image not deleted => {path} :: ArtId => {id}");
+                }
             }
             return Result<bool>.Success("پروژه با موفقیت پاک شد", true);
         }
