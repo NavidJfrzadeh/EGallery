@@ -99,7 +99,7 @@
             }
         </div>
         <!-- Pagination -->
-        @if (Model.PageResult != null && Model.PageResult.TotalPages > 1)
+        @* @if (Model.PageResult != null && Model.PageResult.TotalPages > 1)
         {
             <nav aria-label="Page navigation">
                 <ul class="pagination justify-content-center">
@@ -127,5 +127,50 @@
                 </ul>
             </nav>
         }
+     *@
+        <br />
+        @{
+            int currentPage = Model.PageResult.PageNumber;
+            int totalPages = Model.PageResult.TotalPages;
+
+            int windowSize = 5;
+            int half = windowSize / 2;
+
+            int startPage = Math.Max(1, currentPage - half);
+            int endPage = Math.Min(totalPages, startPage + windowSize - 1);
+
+            // اگر به آخر رسید
+            if (endPage - startPage < windowSize - 1)
+            {
+                startPage = Math.Max(1, endPage - windowSize + 1);
+            }
+        }
+
+        <div>
+            <nav>
+                <ul class="pagination">
+
+                    <!-- First -->
+                    <li class="page-item @(currentPage == 1 ? "disabled" : "")">
+                        <a class="page-link" asp-route-pageNumber=1>First</a>
+                    </li>
+
+                    <!-- Pages -->
+                    @for (int i = startPage; i <= endPage; i++)
+                    {
+                        <li class="page-item @(i == currentPage ? "active" : "")">
+                            <a class="page-link" asp-route-pageNumber="@i">@i</a>
+                        </li>
+                    }
+
+                    <!-- Last -->
+                    <li class="page-item @(currentPage == totalPages ? "disabled" : "")">
+                        <a class="page-link" asp-route-pageNumber="@totalPages">Last</a>
+                    </li>
+
+                </ul>
+            </nav>
+        </div>
+
     </section>
 </div>

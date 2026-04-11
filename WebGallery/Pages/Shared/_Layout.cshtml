@@ -36,25 +36,26 @@
                 <div class="nav-holder">
                     <nav>
                         <ul>
-                            <li><a asp-page="/Home/ContactUs">تماس</a></li>
-                            <li><a asp-page="/Home/AboutUs">درباره ما</a></li>
-                            <li><a asp-page="/Home/ArtMenu">پروژه ها</a></li>
+                            <li><a href="#" class="text-decoration-none text-black" id="lang-switcher" onclick="toggleLanguage()">Lang (Fa/Ar)</a></li>
+                            <li><a asp-page="/Home/ContactUs" data-i18n="nav_contact"></a></li>
+                            <li><a asp-page="/Home/AboutUs" data-i18n="nav_about"></a></li>
+                            <li><a asp-page="/Home/ArtMenu" data-i18n="nav_projects"></a></li>
                             <li>
-                                <a>نمونه</a>
+                                <a data-i18n="nav_sample"></a>
                                 <ul>
-                                    <li><a>نمونه 1</a></li>
+                                    <li><a data-i18n="nav_sample1"></a></li>
                                     <li>
-                                        <a>نمونه 2</a>
+                                        <a data-i18n="nav_sample2"></a>
                                         <ul>
-                                            <li><a href="portfolio-single.html">طرح 1</a></li>
-                                            <li><a href="portfolio-single2.html">طرح 2</a></li>
-                                            <li><a href="portfolio-single3.html">طرح 3</a></li>
-                                            <li><a href="portfolio-single4.html">طرح 4</a></li>
-                                            <li><a href="portfolio-single5.html">طرح 5</a></li>
-                                            <li><a href="portfolio-single6.html">طرح 6</a></li>
-                                            <li><a href="portfolio-single7.html">طرح 7</a></li>
-                                            <li><a href="portfolio-single8.html">طرح 8</a></li>
-                                            <li><a href="portfolio-single9.html">طرح 9</a></li>
+                                            <li><a href="portfolio-single.html" data-i18n="nav_design1"></a></li>
+                                            <li><a href="portfolio-single2.html" data-i18n="nav_design2"></a></li>
+                                            <li><a href="portfolio-single3.html" data-i18n="nav_design3"></a></li>
+                                            <li><a href="portfolio-single4.html" data-i18n="nav_design4"></a></li>
+                                            <li><a href="portfolio-single5.html" data-i18n="nav_design5"></a></li>
+                                            <li><a href="portfolio-single6.html" data-i18n="nav_design6"></a></li>
+                                            <li><a href="portfolio-single7.html" data-i18n="nav_design7"></a></li>
+                                            <li><a href="portfolio-single8.html" data-i18n="nav_design8"></a></li>
+                                            <li><a href="portfolio-single9.html" data-i18n="nav_design9"></a></li>
                                         </ul>
                                     </li>
                                 </ul>
@@ -62,6 +63,7 @@
                         </ul>
                     </nav>
                 </div>
+
                 <!--navigation end -->
             </div>
             <!--Header inner end  -->
@@ -108,6 +110,36 @@
     <script type="text/javascript" src="~/Assets/js/jquery.min.js"></script>
     <script type="text/javascript" src="~/Assets/js/plugins.js"></script>
     <script type="text/javascript" src="~/Assets/js/scripts.js"></script>
+    <script>
+        let currentLang = 'fa'; // زبان پیش‌فرض
+
+        // ۲. تابع اصلی تغییر زبان
+        async function toggleLanguage() {
+            // تغییر زبان بین فارسی و عربی
+            currentLang = (currentLang === 'fa') ? 'ar' : 'fa';
+            // بارگذاری فایل مربوطه
+            try {
+                const response = await fetch(`/Lang/${currentLang}.json`);
+                const translations = await response.json();
+
+                // جایگذاری متون در تمامی تگ‌هایی که data-i18n دارند
+                document.querySelectorAll('[data-i18n]').forEach(element => {
+                    const key = element.getAttribute('data-i18n');
+                    if (translations[key]) {
+                        element.textContent = translations[key];
+                    }
+                });
+
+                // تغییر جهت متن (RTL) برای هر دو زبان
+                document.documentElement.dir = 'rtl';
+                document.documentElement.lang = currentLang;
+
+            } catch (error) {
+                console.error("خطا در بارگذاری فایل زبان:", error);
+            }
+        }
+
+    </script>
 
     @await RenderSectionAsync("Scripts", required: false)
 </body>
