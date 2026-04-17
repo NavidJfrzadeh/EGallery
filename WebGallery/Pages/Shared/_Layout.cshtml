@@ -38,7 +38,7 @@
                         <ul>
                             <li><a href="#" class="text-decoration-none text-black" id="lang-switcher" onclick="toggleLanguage()">Lang (Fa/Ar)</a></li>
                             <li><a asp-page="/Home/ContactUs" data-i18n="nav_contact"></a></li>
-                            <li><a asp-page="/Home/AboutUs" data-i18n="nav_about"></a></li>
+                            <li><a asp-page="/Home/AboutUs" data-i18n="about-us"></a></li>
                             <li><a asp-page="/Home/ArtMenu" data-i18n="nav_projects"></a></li>
                             <li>
                                 <a data-i18n="nav_sample"></a>
@@ -84,7 +84,7 @@
         <div class="right-decor"></div>
         <footer>
             <div class="policy-box">
-                <span>تهران، فلکه دانشگاه، برج بلور، طبقه 345</span>
+                <span data-i18n="address">تهران، فلکه دانشگاه، برج بلور، طبقه 345</span>
                 <ul>
                     <li><a href="#">yourmail@domain.com</a></li>
                     <li><span class="ltr-text">(+98) 123 456 789</span></li>
@@ -110,32 +110,53 @@
     <script type="text/javascript" src="~/Assets/js/jquery.min.js"></script>
     <script type="text/javascript" src="~/Assets/js/plugins.js"></script>
     <script type="text/javascript" src="~/Assets/js/scripts.js"></script>
+
     <script>
-        let currentLang = 'fa'; // زبان پیش‌فرض
+        //1. گرفتن زبان انتخاب شده
+        async function GetPreferLanguage(){
+            let currentLang = localStorage.getItem('language');
+            if(currentLang === '' || currentLang === null){
+                currentLang = 'fa';
+                localStorage.setItem('language',currentLang);
+            }
 
-        // ۲. تابع اصلی تغییر زبان
-        async function toggleLanguage() {
-            // تغییر زبان بین فارسی و عربی
+            SetLanguage(currentLang);
+        }
+
+        GetPreferLanguage();
+
+
+        //2.تغییر زبان
+        function toggleLanguage(){
+            let currentLang = localStorage.getItem('language');
             currentLang = (currentLang === 'fa') ? 'ar' : 'fa';
-            // بارگذاری فایل مربوطه
-            try {
-                const response = await fetch(`/Lang/${currentLang}.json`);
-                const translations = await response.json();
+            SetLanguage(currentLang);
+        }
 
-                // جایگذاری متون در تمامی تگ‌هایی که data-i18n دارند
-                document.querySelectorAll('[data-i18n]').forEach(element => {
-                    const key = element.getAttribute('data-i18n');
-                    if (translations[key]) {
-                        element.textContent = translations[key];
-                    }
-                });
+        //3.تنظیم کردن زبان
+        async function SetLanguage(language){
+            try{
+            const response =  await fetch(`/Lang/${language}.json`);
+            const translations = await response.json();
 
-                // تغییر جهت متن (RTL) برای هر دو زبان
-                document.documentElement.dir = 'rtl';
-                document.documentElement.lang = currentLang;
+            document.querySelectorAll('[data-i18n]').forEach(element => {
+            const key = element.getAttribute('data-i18n');
+            if (translations[key]) {
+                if (element.placeholder !== undefined) {
+                    element.setAttribute('placeholder', translations[key]);
+                }
+                else {
+                    element.textContent = translations[key];
+                }
+            }
+            });
 
-            } catch (error) {
-                console.error("خطا در بارگذاری فایل زبان:", error);
+            document.documentElement.dir = 'rtl';
+            document.documentElement.lang = language;
+            localStorage.setItem('language',language);
+
+            } catch (error){
+                console.error("خطا در تنظیم کردن زبان مورد نظر", error);
             }
         }
 
